@@ -1,0 +1,57 @@
+RAM Allocation [bytes]
+Variable                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+glcd_state                                                                        0x0260      29
+current_pass                                                                      0x027D      14
+message                                                                           0x028B      36
+recieved_from_usart                                                               0x02AF       5
+_seed                                                                             0x02B4       4
+ks0108_coord                                                                      0x02B8       3
+
+EEPROM Allocation [bytes]
+Variable                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+
+Register Allocation
+Variable                                                                          Register  Size
+------------------------------------------------------------------------------------------------
+current_state                                                                     R5           1
+i                                                                                 R6,R7        2
+
+FLASH Allocation [words]
+Function                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+g_lcd_init                                                                        0x00589     48
+USART_Init                                                                        0x005B9     13
+USART_Receive                                                                     0x005C6      4
+LCD_command                                                                       0x005CA      8
+LCD_data                                                                          0x005D2      8
+LCD_clear                                                                         0x005E5      7
+LCD_data_string                                                                   0x005EC     28
+usart_rx_isr                                                                      0x00608     69
+main                                                                              0x0064D     42
+memset                                                                            0x00677     16
+ks0108_enable_G103                                                                0x00687      4
+ks0108_disable_G103                                                               0x0068B      4
+ks0108_rdbus_G103                                                                 0x0068F      7
+ks0108_busy_G103                                                                  0x00696     25
+ks0108_wrcmd_G103                                                                 0x006AF      6
+ks0108_setloc_G103                                                                0x006B5     18
+ks0108_gotoxp_G103                                                                0x006C7     15
+ks0108_nextx_G103                                                                 0x006D6     21
+ks0108_wrdata_G103                                                                0x006EB      9
+ks0108_rddata_G103                                                                0x006F4      9
+ks0108_rdbyte_G103                                                                0x006FD     10
+glcd_init                                                                         0x00707    100
+glcd_clear                                                                        0x0076B     37
+ks0108_wrmasked_G103                                                              0x00790     59
+glcd_block                                                                        0x007CB    477
+glcd_clipx                                                                        0x009A8     18
+glcd_clipy                                                                        0x009BA     18
+glcd_imagesize                                                                    0x009CC     42
+glcd_putimagef                                                                    0x009F6     46
+glcd_moveto                                                                       0x00A24     12
+glcd_getmask                                                                      0x00A30     11
+glcd_mappixcolor1bit                                                              0x00A3B     40
+glcd_readmem                                                                      0x00A63     31
+glcd_writemem                                                                     0x00A82     31

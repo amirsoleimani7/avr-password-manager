@@ -1,0 +1,47 @@
+RAM Allocation [bytes]
+Variable                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+check_pass_buffer                                                                 0x02BD       4
+change_pass_buffer                                                                0x02C1       4
+add_pass_buffer                                                                   0x02C5       4
+main_menu                                                                         0x02C9      34
+check_msg                                                                         0x02EB      16
+KEYPAD                                                                            0x02FB      12
+_seed                                                                             0x0307       4
+
+EEPROM Allocation [bytes]
+Variable                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+
+Register Allocation
+Variable                                                                          Register  Size
+------------------------------------------------------------------------------------------------
+current_state                                                                     R5           1
+pass_index                                                                        R4           1
+input_complete                                                                    R7           1
+check_msg_len                                                                     R8,R9        2
+msg_len                                                                           R10,R11      2
+wrong_attempts                                                                    R12,R13      2
+
+FLASH Allocation [words]
+Function                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+adc_init                                                                          0x000D3      7
+read_adc                                                                          0x000DA     13
+USART_init                                                                        0x000E7     12
+USART_transit                                                                     0x000F3      6
+LCD_data                                                                          0x000FE     12
+LCD_init                                                                          0x0010A     10
+LCD_clear                                                                         0x00114      4
+get_key_press                                                                     0x00118     49
+LCD_data_string                                                                   0x00149     27
+eeprom_write                                                                      0x00164     13
+eeprom_read                                                                       0x00171     12
+store_password                                                                    0x0017D     42
+display_passwords                                                                 0x001A7     70
+check_for_pass                                                                    0x001ED     53
+send_current_pass                                                                 0x00222     27
+change_pass                                                                       0x0023D     97
+turn_on_buzz_led                                                                  0x0029E     51
+ext_int0_isr                                                                      0x002D1    309
+main                                                                              0x00406     55

@@ -1,0 +1,5338 @@
+
+AVRASM ver. 2.1.30  C:\Users\amir_1\Desktop\micro_project _v3\micro_project_v2\MicroProject_40124603_40117503\Receiver_micro\Debug\List\receive.asm Fri May 31 14:29:39 2024
+
+C:\Users\amir_1\Desktop\micro_project _v3\micro_project_v2\MicroProject_40124603_40117503\Receiver_micro\Debug\List\receive.asm(1088): warning: Register r5 already defined by the .DEF directive
+C:\Users\amir_1\Desktop\micro_project _v3\micro_project_v2\MicroProject_40124603_40117503\Receiver_micro\Debug\List\receive.asm(1089): warning: Register r6 already defined by the .DEF directive
+C:\Users\amir_1\Desktop\micro_project _v3\micro_project_v2\MicroProject_40124603_40117503\Receiver_micro\Debug\List\receive.asm(1090): warning: Register r7 already defined by the .DEF directive
+                 
+                 
+                 ;CodeVisionAVR C Compiler V3.14 Advanced
+                 ;(C) Copyright 1998-2014 Pavel Haiduc, HP InfoTech s.r.l.
+                 ;http://www.hpinfotech.com
+                 
+                 ;Build configuration    : Debug
+                 ;Chip type              : ATmega32
+                 ;Program type           : Application
+                 ;Clock frequency        : 8.000000 MHz
+                 ;Memory model           : Small
+                 ;Optimize for           : Size
+                 ;(s)printf features     : int, width
+                 ;(s)scanf features      : int, width
+                 ;External RAM size      : 0
+                 ;Data Stack size        : 512 byte(s)
+                 ;Heap size              : 0 byte(s)
+                 ;Promote 'char' to 'int': Yes
+                 ;'char' is unsigned     : Yes
+                 ;8 bit enums            : Yes
+                 ;Global 'const' stored in FLASH: Yes
+                 ;Enhanced function parameter passing: Yes
+                 ;Enhanced core instructions: On
+                 ;Automatic register allocation for global variables: On
+                 ;Smart register allocation: On
+                 
+                 	#define _MODEL_SMALL_
+                 
+                 	#pragma AVRPART ADMIN PART_NAME ATmega32
+                 	#pragma AVRPART MEMORY PROG_FLASH 32768
+                 	#pragma AVRPART MEMORY EEPROM 1024
+                 	#pragma AVRPART MEMORY INT_SRAM SIZE 2048
+                 	#pragma AVRPART MEMORY INT_SRAM START_ADDR 0x60
+                 
+                 	#define CALL_SUPPORTED 1
+                 
+                 	.LISTMAC
+                 	.EQU UDRE=0x5
+                 	.EQU RXC=0x7
+                 	.EQU USR=0xB
+                 	.EQU UDR=0xC
+                 	.EQU SPSR=0xE
+                 	.EQU SPDR=0xF
+                 	.EQU EERE=0x0
+                 	.EQU EEWE=0x1
+                 	.EQU EEMWE=0x2
+                 	.EQU EECR=0x1C
+                 	.EQU EEDR=0x1D
+                 	.EQU EEARL=0x1E
+                 	.EQU EEARH=0x1F
+                 	.EQU WDTCR=0x21
+                 	.EQU MCUCR=0x35
+                 	.EQU GICR=0x3B
+                 	.EQU SPL=0x3D
+                 	.EQU SPH=0x3E
+                 	.EQU SREG=0x3F
+                 
+                 	.DEF R0X0=R0
+                 	.DEF R0X1=R1
+                 	.DEF R0X2=R2
+                 	.DEF R0X3=R3
+                 	.DEF R0X4=R4
+                 	.DEF R0X5=R5
+                 	.DEF R0X6=R6
+                 	.DEF R0X7=R7
+                 	.DEF R0X8=R8
+                 	.DEF R0X9=R9
+                 	.DEF R0XA=R10
+                 	.DEF R0XB=R11
+                 	.DEF R0XC=R12
+                 	.DEF R0XD=R13
+                 	.DEF R0XE=R14
+                 	.DEF R0XF=R15
+                 	.DEF R0X10=R16
+                 	.DEF R0X11=R17
+                 	.DEF R0X12=R18
+                 	.DEF R0X13=R19
+                 	.DEF R0X14=R20
+                 	.DEF R0X15=R21
+                 	.DEF R0X16=R22
+                 	.DEF R0X17=R23
+                 	.DEF R0X18=R24
+                 	.DEF R0X19=R25
+                 	.DEF R0X1A=R26
+                 	.DEF R0X1B=R27
+                 	.DEF R0X1C=R28
+                 	.DEF R0X1D=R29
+                 	.DEF R0X1E=R30
+                 	.DEF R0X1F=R31
+                 
+                 	.EQU __SRAM_START=0x0060
+                 	.EQU __SRAM_END=0x085F
+                 	.EQU __DSTACK_SIZE=0x0200
+                 	.EQU __HEAP_SIZE=0x0000
+                 	.EQU __CLEAR_SRAM_SIZE=__SRAM_END-__SRAM_START+1
+                 
+                 	.MACRO __CPD1N
+                 	CPI  R30,LOW(@0)
+                 	LDI  R26,HIGH(@0)
+                 	CPC  R31,R26
+                 	LDI  R26,BYTE3(@0)
+                 	CPC  R22,R26
+                 	LDI  R26,BYTE4(@0)
+                 	CPC  R23,R26
+                 	.ENDM
+                 
+                 	.MACRO __CPD2N
+                 	CPI  R26,LOW(@0)
+                 	LDI  R30,HIGH(@0)
+                 	CPC  R27,R30
+                 	LDI  R30,BYTE3(@0)
+                 	CPC  R24,R30
+                 	LDI  R30,BYTE4(@0)
+                 	CPC  R25,R30
+                 	.ENDM
+                 
+                 	.MACRO __CPWRR
+                 	CP   R@0,R@2
+                 	CPC  R@1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __CPWRN
+                 	CPI  R@0,LOW(@2)
+                 	LDI  R30,HIGH(@2)
+                 	CPC  R@1,R30
+                 	.ENDM
+                 
+                 	.MACRO __ADDB1MN
+                 	SUBI R30,LOW(-@0-(@1))
+                 	.ENDM
+                 
+                 	.MACRO __ADDB2MN
+                 	SUBI R26,LOW(-@0-(@1))
+                 	.ENDM
+                 
+                 	.MACRO __ADDW1MN
+                 	SUBI R30,LOW(-@0-(@1))
+                 	SBCI R31,HIGH(-@0-(@1))
+                 	.ENDM
+                 
+                 	.MACRO __ADDW2MN
+                 	SUBI R26,LOW(-@0-(@1))
+                 	SBCI R27,HIGH(-@0-(@1))
+                 	.ENDM
+                 
+                 	.MACRO __ADDW1FN
+                 	SUBI R30,LOW(-2*@0-(@1))
+                 	SBCI R31,HIGH(-2*@0-(@1))
+                 	.ENDM
+                 
+                 	.MACRO __ADDD1FN
+                 	SUBI R30,LOW(-2*@0-(@1))
+                 	SBCI R31,HIGH(-2*@0-(@1))
+                 	SBCI R22,BYTE3(-2*@0-(@1))
+                 	.ENDM
+                 
+                 	.MACRO __ADDD1N
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	SBCI R22,BYTE3(-@0)
+                 	SBCI R23,BYTE4(-@0)
+                 	.ENDM
+                 
+                 	.MACRO __ADDD2N
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	SBCI R24,BYTE3(-@0)
+                 	SBCI R25,BYTE4(-@0)
+                 	.ENDM
+                 
+                 	.MACRO __SUBD1N
+                 	SUBI R30,LOW(@0)
+                 	SBCI R31,HIGH(@0)
+                 	SBCI R22,BYTE3(@0)
+                 	SBCI R23,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __SUBD2N
+                 	SUBI R26,LOW(@0)
+                 	SBCI R27,HIGH(@0)
+                 	SBCI R24,BYTE3(@0)
+                 	SBCI R25,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __ANDBMNN
+                 	LDS  R30,@0+(@1)
+                 	ANDI R30,LOW(@2)
+                 	STS  @0+(@1),R30
+                 	.ENDM
+                 
+                 	.MACRO __ANDWMNN
+                 	LDS  R30,@0+(@1)
+                 	ANDI R30,LOW(@2)
+                 	STS  @0+(@1),R30
+                 	LDS  R30,@0+(@1)+1
+                 	ANDI R30,HIGH(@2)
+                 	STS  @0+(@1)+1,R30
+                 	.ENDM
+                 
+                 	.MACRO __ANDD1N
+                 	ANDI R30,LOW(@0)
+                 	ANDI R31,HIGH(@0)
+                 	ANDI R22,BYTE3(@0)
+                 	ANDI R23,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __ANDD2N
+                 	ANDI R26,LOW(@0)
+                 	ANDI R27,HIGH(@0)
+                 	ANDI R24,BYTE3(@0)
+                 	ANDI R25,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __ORBMNN
+                 	LDS  R30,@0+(@1)
+                 	ORI  R30,LOW(@2)
+                 	STS  @0+(@1),R30
+                 	.ENDM
+                 
+                 	.MACRO __ORWMNN
+                 	LDS  R30,@0+(@1)
+                 	ORI  R30,LOW(@2)
+                 	STS  @0+(@1),R30
+                 	LDS  R30,@0+(@1)+1
+                 	ORI  R30,HIGH(@2)
+                 	STS  @0+(@1)+1,R30
+                 	.ENDM
+                 
+                 	.MACRO __ORD1N
+                 	ORI  R30,LOW(@0)
+                 	ORI  R31,HIGH(@0)
+                 	ORI  R22,BYTE3(@0)
+                 	ORI  R23,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __ORD2N
+                 	ORI  R26,LOW(@0)
+                 	ORI  R27,HIGH(@0)
+                 	ORI  R24,BYTE3(@0)
+                 	ORI  R25,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __DELAY_USB
+                 	LDI  R24,LOW(@0)
+                 __DELAY_USB_LOOP:
+                 	DEC  R24
+                 	BRNE __DELAY_USB_LOOP
+                 	.ENDM
+                 
+                 	.MACRO __DELAY_USW
+                 	LDI  R24,LOW(@0)
+                 	LDI  R25,HIGH(@0)
+                 __DELAY_USW_LOOP:
+                 	SBIW R24,1
+                 	BRNE __DELAY_USW_LOOP
+                 	.ENDM
+                 
+                 	.MACRO __GETD1S
+                 	LDD  R30,Y+@0
+                 	LDD  R31,Y+@0+1
+                 	LDD  R22,Y+@0+2
+                 	LDD  R23,Y+@0+3
+                 	.ENDM
+                 
+                 	.MACRO __GETD2S
+                 	LDD  R26,Y+@0
+                 	LDD  R27,Y+@0+1
+                 	LDD  R24,Y+@0+2
+                 	LDD  R25,Y+@0+3
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1S
+                 	STD  Y+@0,R30
+                 	STD  Y+@0+1,R31
+                 	STD  Y+@0+2,R22
+                 	STD  Y+@0+3,R23
+                 	.ENDM
+                 
+                 	.MACRO __PUTD2S
+                 	STD  Y+@0,R26
+                 	STD  Y+@0+1,R27
+                 	STD  Y+@0+2,R24
+                 	STD  Y+@0+3,R25
+                 	.ENDM
+                 
+                 	.MACRO __PUTDZ2
+                 	STD  Z+@0,R26
+                 	STD  Z+@0+1,R27
+                 	STD  Z+@0+2,R24
+                 	STD  Z+@0+3,R25
+                 	.ENDM
+                 
+                 	.MACRO __CLRD1S
+                 	STD  Y+@0,R30
+                 	STD  Y+@0+1,R30
+                 	STD  Y+@0+2,R30
+                 	STD  Y+@0+3,R30
+                 	.ENDM
+                 
+                 	.MACRO __POINTB1MN
+                 	LDI  R30,LOW(@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTW1MN
+                 	LDI  R30,LOW(@0+(@1))
+                 	LDI  R31,HIGH(@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTD1M
+                 	LDI  R30,LOW(@0)
+                 	LDI  R31,HIGH(@0)
+                 	LDI  R22,BYTE3(@0)
+                 	LDI  R23,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __POINTW1FN
+                 	LDI  R30,LOW(2*@0+(@1))
+                 	LDI  R31,HIGH(2*@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTD1FN
+                 	LDI  R30,LOW(2*@0+(@1))
+                 	LDI  R31,HIGH(2*@0+(@1))
+                 	LDI  R22,BYTE3(2*@0+(@1))
+                 	LDI  R23,BYTE4(2*@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTB2MN
+                 	LDI  R26,LOW(@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTW2MN
+                 	LDI  R26,LOW(@0+(@1))
+                 	LDI  R27,HIGH(@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTW2FN
+                 	LDI  R26,LOW(2*@0+(@1))
+                 	LDI  R27,HIGH(2*@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTD2FN
+                 	LDI  R26,LOW(2*@0+(@1))
+                 	LDI  R27,HIGH(2*@0+(@1))
+                 	LDI  R24,BYTE3(2*@0+(@1))
+                 	LDI  R25,BYTE4(2*@0+(@1))
+                 	.ENDM
+                 
+                 	.MACRO __POINTBRM
+                 	LDI  R@0,LOW(@1)
+                 	.ENDM
+                 
+                 	.MACRO __POINTWRM
+                 	LDI  R@0,LOW(@2)
+                 	LDI  R@1,HIGH(@2)
+                 	.ENDM
+                 
+                 	.MACRO __POINTBRMN
+                 	LDI  R@0,LOW(@1+(@2))
+                 	.ENDM
+                 
+                 	.MACRO __POINTWRMN
+                 	LDI  R@0,LOW(@2+(@3))
+                 	LDI  R@1,HIGH(@2+(@3))
+                 	.ENDM
+                 
+                 	.MACRO __POINTWRFN
+                 	LDI  R@0,LOW(@2*2+(@3))
+                 	LDI  R@1,HIGH(@2*2+(@3))
+                 	.ENDM
+                 
+                 	.MACRO __GETD1N
+                 	LDI  R30,LOW(@0)
+                 	LDI  R31,HIGH(@0)
+                 	LDI  R22,BYTE3(@0)
+                 	LDI  R23,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __GETD2N
+                 	LDI  R26,LOW(@0)
+                 	LDI  R27,HIGH(@0)
+                 	LDI  R24,BYTE3(@0)
+                 	LDI  R25,BYTE4(@0)
+                 	.ENDM
+                 
+                 	.MACRO __GETB1MN
+                 	LDS  R30,@0+(@1)
+                 	.ENDM
+                 
+                 	.MACRO __GETB1HMN
+                 	LDS  R31,@0+(@1)
+                 	.ENDM
+                 
+                 	.MACRO __GETW1MN
+                 	LDS  R30,@0+(@1)
+                 	LDS  R31,@0+(@1)+1
+                 	.ENDM
+                 
+                 	.MACRO __GETD1MN
+                 	LDS  R30,@0+(@1)
+                 	LDS  R31,@0+(@1)+1
+                 	LDS  R22,@0+(@1)+2
+                 	LDS  R23,@0+(@1)+3
+                 	.ENDM
+                 
+                 	.MACRO __GETBRMN
+                 	LDS  R@0,@1+(@2)
+                 	.ENDM
+                 
+                 	.MACRO __GETWRMN
+                 	LDS  R@0,@2+(@3)
+                 	LDS  R@1,@2+(@3)+1
+                 	.ENDM
+                 
+                 	.MACRO __GETWRZ
+                 	LDD  R@0,Z+@2
+                 	LDD  R@1,Z+@2+1
+                 	.ENDM
+                 
+                 	.MACRO __GETD2Z
+                 	LDD  R26,Z+@0
+                 	LDD  R27,Z+@0+1
+                 	LDD  R24,Z+@0+2
+                 	LDD  R25,Z+@0+3
+                 	.ENDM
+                 
+                 	.MACRO __GETB2MN
+                 	LDS  R26,@0+(@1)
+                 	.ENDM
+                 
+                 	.MACRO __GETW2MN
+                 	LDS  R26,@0+(@1)
+                 	LDS  R27,@0+(@1)+1
+                 	.ENDM
+                 
+                 	.MACRO __GETD2MN
+                 	LDS  R26,@0+(@1)
+                 	LDS  R27,@0+(@1)+1
+                 	LDS  R24,@0+(@1)+2
+                 	LDS  R25,@0+(@1)+3
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1MN
+                 	STS  @0+(@1),R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1MN
+                 	STS  @0+(@1),R30
+                 	STS  @0+(@1)+1,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1MN
+                 	STS  @0+(@1),R30
+                 	STS  @0+(@1)+1,R31
+                 	STS  @0+(@1)+2,R22
+                 	STS  @0+(@1)+3,R23
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1EN
+                 	LDI  R26,LOW(@0+(@1))
+                 	LDI  R27,HIGH(@0+(@1))
+                 	CALL __EEPROMWRB
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1EN
+                 	LDI  R26,LOW(@0+(@1))
+                 	LDI  R27,HIGH(@0+(@1))
+                 	CALL __EEPROMWRW
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1EN
+                 	LDI  R26,LOW(@0+(@1))
+                 	LDI  R27,HIGH(@0+(@1))
+                 	CALL __EEPROMWRD
+                 	.ENDM
+                 
+                 	.MACRO __PUTBR0MN
+                 	STS  @0+(@1),R0
+                 	.ENDM
+                 
+                 	.MACRO __PUTBMRN
+                 	STS  @0+(@1),R@2
+                 	.ENDM
+                 
+                 	.MACRO __PUTWMRN
+                 	STS  @0+(@1),R@2
+                 	STS  @0+(@1)+1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __PUTBZR
+                 	STD  Z+@1,R@0
+                 	.ENDM
+                 
+                 	.MACRO __PUTWZR
+                 	STD  Z+@2,R@0
+                 	STD  Z+@2+1,R@1
+                 	.ENDM
+                 
+                 	.MACRO __GETW1R
+                 	MOV  R30,R@0
+                 	MOV  R31,R@1
+                 	.ENDM
+                 
+                 	.MACRO __GETW2R
+                 	MOV  R26,R@0
+                 	MOV  R27,R@1
+                 	.ENDM
+                 
+                 	.MACRO __GETWRN
+                 	LDI  R@0,LOW(@2)
+                 	LDI  R@1,HIGH(@2)
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1R
+                 	MOV  R@0,R30
+                 	MOV  R@1,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTW2R
+                 	MOV  R@0,R26
+                 	MOV  R@1,R27
+                 	.ENDM
+                 
+                 	.MACRO __ADDWRN
+                 	SUBI R@0,LOW(-@2)
+                 	SBCI R@1,HIGH(-@2)
+                 	.ENDM
+                 
+                 	.MACRO __ADDWRR
+                 	ADD  R@0,R@2
+                 	ADC  R@1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __SUBWRN
+                 	SUBI R@0,LOW(@2)
+                 	SBCI R@1,HIGH(@2)
+                 	.ENDM
+                 
+                 	.MACRO __SUBWRR
+                 	SUB  R@0,R@2
+                 	SBC  R@1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __ANDWRN
+                 	ANDI R@0,LOW(@2)
+                 	ANDI R@1,HIGH(@2)
+                 	.ENDM
+                 
+                 	.MACRO __ANDWRR
+                 	AND  R@0,R@2
+                 	AND  R@1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __ORWRN
+                 	ORI  R@0,LOW(@2)
+                 	ORI  R@1,HIGH(@2)
+                 	.ENDM
+                 
+                 	.MACRO __ORWRR
+                 	OR   R@0,R@2
+                 	OR   R@1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __EORWRR
+                 	EOR  R@0,R@2
+                 	EOR  R@1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __GETWRS
+                 	LDD  R@0,Y+@2
+                 	LDD  R@1,Y+@2+1
+                 	.ENDM
+                 
+                 	.MACRO __PUTBSR
+                 	STD  Y+@1,R@0
+                 	.ENDM
+                 
+                 	.MACRO __PUTWSR
+                 	STD  Y+@2,R@0
+                 	STD  Y+@2+1,R@1
+                 	.ENDM
+                 
+                 	.MACRO __MOVEWRR
+                 	MOV  R@0,R@2
+                 	MOV  R@1,R@3
+                 	.ENDM
+                 
+                 	.MACRO __INWR
+                 	IN   R@0,@2
+                 	IN   R@1,@2+1
+                 	.ENDM
+                 
+                 	.MACRO __OUTWR
+                 	OUT  @2+1,R@1
+                 	OUT  @2,R@0
+                 	.ENDM
+                 
+                 	.MACRO __CALL1MN
+                 	LDS  R30,@0+(@1)
+                 	LDS  R31,@0+(@1)+1
+                 	ICALL
+                 	.ENDM
+                 
+                 	.MACRO __CALL1FN
+                 	LDI  R30,LOW(2*@0+(@1))
+                 	LDI  R31,HIGH(2*@0+(@1))
+                 	CALL __GETW1PF
+                 	ICALL
+                 	.ENDM
+                 
+                 	.MACRO __CALL2EN
+                 	PUSH R26
+                 	PUSH R27
+                 	LDI  R26,LOW(@0+(@1))
+                 	LDI  R27,HIGH(@0+(@1))
+                 	CALL __EEPROMRDW
+                 	POP  R27
+                 	POP  R26
+                 	ICALL
+                 	.ENDM
+                 
+                 	.MACRO __CALL2EX
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	CALL __EEPROMRDD
+                 	ICALL
+                 	.ENDM
+                 
+                 	.MACRO __GETW1STACK
+                 	IN   R30,SPL
+                 	IN   R31,SPH
+                 	ADIW R30,@0+1
+                 	LD   R0,Z+
+                 	LD   R31,Z
+                 	MOV  R30,R0
+                 	.ENDM
+                 
+                 	.MACRO __GETD1STACK
+                 	IN   R30,SPL
+                 	IN   R31,SPH
+                 	ADIW R30,@0+1
+                 	LD   R0,Z+
+                 	LD   R1,Z+
+                 	LD   R22,Z
+                 	MOVW R30,R0
+                 	.ENDM
+                 
+                 	.MACRO __NBST
+                 	BST  R@0,@1
+                 	IN   R30,SREG
+                 	LDI  R31,0x40
+                 	EOR  R30,R31
+                 	OUT  SREG,R30
+                 	.ENDM
+                 
+                 
+                 	.MACRO __PUTB1SN
+                 	LDD  R26,Y+@0
+                 	LDD  R27,Y+@0+1
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1SN
+                 	LDD  R26,Y+@0
+                 	LDD  R27,Y+@0+1
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1SN
+                 	LDD  R26,Y+@0
+                 	LDD  R27,Y+@0+1
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1SNS
+                 	LDD  R26,Y+@0
+                 	LDD  R27,Y+@0+1
+                 	ADIW R26,@1
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1SNS
+                 	LDD  R26,Y+@0
+                 	LDD  R27,Y+@0+1
+                 	ADIW R26,@1
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1SNS
+                 	LDD  R26,Y+@0
+                 	LDD  R27,Y+@0+1
+                 	ADIW R26,@1
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1PMN
+                 	LDS  R26,@0
+                 	LDS  R27,@0+1
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1PMN
+                 	LDS  R26,@0
+                 	LDS  R27,@0+1
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1PMN
+                 	LDS  R26,@0
+                 	LDS  R27,@0+1
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1PMNS
+                 	LDS  R26,@0
+                 	LDS  R27,@0+1
+                 	ADIW R26,@1
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1PMNS
+                 	LDS  R26,@0
+                 	LDS  R27,@0+1
+                 	ADIW R26,@1
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1PMNS
+                 	LDS  R26,@0
+                 	LDS  R27,@0+1
+                 	ADIW R26,@1
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1RN
+                 	MOVW R26,R@0
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1RN
+                 	MOVW R26,R@0
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1RN
+                 	MOVW R26,R@0
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1RNS
+                 	MOVW R26,R@0
+                 	ADIW R26,@1
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1RNS
+                 	MOVW R26,R@0
+                 	ADIW R26,@1
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1RNS
+                 	MOVW R26,R@0
+                 	ADIW R26,@1
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1RON
+                 	MOV  R26,R@0
+                 	MOV  R27,R@1
+                 	SUBI R26,LOW(-@2)
+                 	SBCI R27,HIGH(-@2)
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1RON
+                 	MOV  R26,R@0
+                 	MOV  R27,R@1
+                 	SUBI R26,LOW(-@2)
+                 	SBCI R27,HIGH(-@2)
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1RON
+                 	MOV  R26,R@0
+                 	MOV  R27,R@1
+                 	SUBI R26,LOW(-@2)
+                 	SBCI R27,HIGH(-@2)
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1RONS
+                 	MOV  R26,R@0
+                 	MOV  R27,R@1
+                 	ADIW R26,@2
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1RONS
+                 	MOV  R26,R@0
+                 	MOV  R27,R@1
+                 	ADIW R26,@2
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1RONS
+                 	MOV  R26,R@0
+                 	MOV  R27,R@1
+                 	ADIW R26,@2
+                 	CALL __PUTDP1
+                 	.ENDM
+                 
+                 
+                 	.MACRO __GETB1SX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	LD   R30,Z
+                 	.ENDM
+                 
+                 	.MACRO __GETB1HSX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	LD   R31,Z
+                 	.ENDM
+                 
+                 	.MACRO __GETW1SX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	LD   R0,Z+
+                 	LD   R31,Z
+                 	MOV  R30,R0
+                 	.ENDM
+                 
+                 	.MACRO __GETD1SX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	LD   R0,Z+
+                 	LD   R1,Z+
+                 	LD   R22,Z+
+                 	LD   R23,Z
+                 	MOVW R30,R0
+                 	.ENDM
+                 
+                 	.MACRO __GETB2SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	LD   R26,X
+                 	.ENDM
+                 
+                 	.MACRO __GETW2SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	LD   R0,X+
+                 	LD   R27,X
+                 	MOV  R26,R0
+                 	.ENDM
+                 
+                 	.MACRO __GETD2SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	LD   R0,X+
+                 	LD   R1,X+
+                 	LD   R24,X+
+                 	LD   R25,X
+                 	MOVW R26,R0
+                 	.ENDM
+                 
+                 	.MACRO __GETBRSX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@1)
+                 	SBCI R31,HIGH(-@1)
+                 	LD   R@0,Z
+                 	.ENDM
+                 
+                 	.MACRO __GETWRSX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@2)
+                 	SBCI R31,HIGH(-@2)
+                 	LD   R@0,Z+
+                 	LD   R@1,Z
+                 	.ENDM
+                 
+                 	.MACRO __GETBRSX2
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	LD   R@0,X
+                 	.ENDM
+                 
+                 	.MACRO __GETWRSX2
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@2)
+                 	SBCI R27,HIGH(-@2)
+                 	LD   R@0,X+
+                 	LD   R@1,X
+                 	.ENDM
+                 
+                 	.MACRO __LSLW8SX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	LD   R31,Z
+                 	CLR  R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	ST   X+,R30
+                 	ST   X+,R31
+                 	ST   X+,R22
+                 	ST   X,R23
+                 	.ENDM
+                 
+                 	.MACRO __CLRW1SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	ST   X+,R30
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __CLRD1SX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	ST   X+,R30
+                 	ST   X+,R30
+                 	ST   X+,R30
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTB2SX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	ST   Z,R26
+                 	.ENDM
+                 
+                 	.MACRO __PUTW2SX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	ST   Z+,R26
+                 	ST   Z,R27
+                 	.ENDM
+                 
+                 	.MACRO __PUTD2SX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@0)
+                 	SBCI R31,HIGH(-@0)
+                 	ST   Z+,R26
+                 	ST   Z+,R27
+                 	ST   Z+,R24
+                 	ST   Z,R25
+                 	.ENDM
+                 
+                 	.MACRO __PUTBSRX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@1)
+                 	SBCI R31,HIGH(-@1)
+                 	ST   Z,R@0
+                 	.ENDM
+                 
+                 	.MACRO __PUTWSRX
+                 	MOVW R30,R28
+                 	SUBI R30,LOW(-@2)
+                 	SBCI R31,HIGH(-@2)
+                 	ST   Z+,R@0
+                 	ST   Z,R@1
+                 	.ENDM
+                 
+                 	.MACRO __PUTB1SNX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	LD   R0,X+
+                 	LD   R27,X
+                 	MOV  R26,R0
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X,R30
+                 	.ENDM
+                 
+                 	.MACRO __PUTW1SNX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	LD   R0,X+
+                 	LD   R27,X
+                 	MOV  R26,R0
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X+,R30
+                 	ST   X,R31
+                 	.ENDM
+                 
+                 	.MACRO __PUTD1SNX
+                 	MOVW R26,R28
+                 	SUBI R26,LOW(-@0)
+                 	SBCI R27,HIGH(-@0)
+                 	LD   R0,X+
+                 	LD   R27,X
+                 	MOV  R26,R0
+                 	SUBI R26,LOW(-@1)
+                 	SBCI R27,HIGH(-@1)
+                 	ST   X+,R30
+                 	ST   X+,R31
+                 	ST   X+,R22
+                 	ST   X,R23
+                 	.ENDM
+                 
+                 	.MACRO __MULBRR
+                 	MULS R@0,R@1
+                 	MOVW R30,R0
+                 	.ENDM
+                 
+                 	.MACRO __MULBRRU
+                 	MUL  R@0,R@1
+                 	MOVW R30,R0
+                 	.ENDM
+                 
+                 	.MACRO __MULBRR0
+                 	MULS R@0,R@1
+                 	.ENDM
+                 
+                 	.MACRO __MULBRRU0
+                 	MUL  R@0,R@1
+                 	.ENDM
+                 
+                 	.MACRO __MULBNWRU
+                 	LDI  R26,@2
+                 	MUL  R26,R@0
+                 	MOVW R30,R0
+                 	MUL  R26,R@1
+                 	ADD  R31,R0
+                 	.ENDM
+                 
+                 ;NAME DEFINITIONS FOR GLOBAL VARIABLES ALLOCATED TO REGISTERS
+                 	.DEF _current_state=R5
+                 	.DEF _i=R6
+                 	.DEF _i_msb=R7
+                 
+                 	.CSEG
+                 	.ORG 0x00
+                 
+                 ;START OF CODE MARKER
+                 __START_OF_CODE:
+                 
+                 ;INTERRUPT VECTORS
+000000 940c 055c 	JMP  __RESET
+000002 940c 0000 	JMP  0x00
+000004 940c 0000 	JMP  0x00
+000006 940c 0000 	JMP  0x00
+000008 940c 0000 	JMP  0x00
+00000a 940c 0000 	JMP  0x00
+00000c 940c 0000 	JMP  0x00
+00000e 940c 0000 	JMP  0x00
+000010 940c 0000 	JMP  0x00
+000012 940c 0000 	JMP  0x00
+000014 940c 0000 	JMP  0x00
+000016 940c 0000 	JMP  0x00
+000018 940c 0000 	JMP  0x00
+00001a 940c 0608 	JMP  _usart_rx_isr
+00001c 940c 0000 	JMP  0x00
+00001e 940c 0000 	JMP  0x00
+000020 940c 0000 	JMP  0x00
+000022 940c 0000 	JMP  0x00
+000024 940c 0000 	JMP  0x00
+000026 940c 0000 	JMP  0x00
+000028 940c 0000 	JMP  0x00
+                 
+                 _test:
+00002a 0080
+00002b 0040
+00002c 0000
+00002d 0000      	.DB  0x80,0x0,0x40,0x0,0x0,0x0,0x0,0x0
+00002e 0000
+00002f 0000
+000030 0000
+000031 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000032 0000
+000033 0000
+000034 0000
+000035 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000036 0000
+000037 0000
+000038 0000
+000039 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00003a 0000
+00003b 0000
+00003c 0000
+00003d 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00003e 0000
+00003f 0000
+000040 0000
+000041 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000042 0000
+000043 0000
+000044 0000
+000045 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000046 0000
+000047 0000
+000048 0000
+000049 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00004a 0000
+00004b 0000
+00004c 0000
+00004d 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00004e 0000
+00004f 0000
+000050 0000
+000051 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000052 0000
+000053 0000
+000054 0000
+000055 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000056 0000
+000057 0000
+000058 0000
+000059 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00005a 0000
+00005b 0000
+00005c 0000
+00005d 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00005e 0000
+00005f 0000
+000060 0000
+000061 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000062 0000
+000063 0000
+000064 0000
+000065 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000066 0000
+000067 0000
+000068 0000
+000069 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00006a 0000
+00006b 0001
+00006c 0000
+00006d 0000      	.DB  0x0,0x0,0x1,0x0,0x0,0x0,0x0,0x0
+00006e 0000
+00006f 0000
+000070 0000
+000071 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000072 0000
+000073 0000
+000074 0000
+000075 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000076 0000
+000077 0000
+000078 0000
+000079 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00007a 0000
+00007b 0000
+00007c 0000
+00007d 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00007e 0000
+00007f 0000
+000080 0000
+000081 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000082 8080
+000083 c080
+000084 d0c0
+000085 70e0      	.DB  0x80,0x80,0x80,0xC0,0xC0,0xD0,0xE0,0x70
+000086 7868
+000087 3060
+000088 3030
+000089 7030      	.DB  0x68,0x78,0x60,0x30,0x30,0x30,0x30,0x70
+00008a 3030
+00008b 3030
+00008c 3030
+00008d 3030      	.DB  0x30,0x30,0x30,0x30,0x30,0x30,0x30,0x30
+00008e 3030
+00008f 7030
+000090 7c78
+000091 7e7e      	.DB  0x30,0x30,0x30,0x70,0x78,0x7C,0x7E,0x7E
+000092 de7e
+000093 c6f6
+000094 86c7
+000095 8e86      	.DB  0x7E,0xDE,0xF6,0xC6,0xC7,0x86,0x86,0x8E
+000096 060e
+000097 2606
+000098 4c2c
+000099 bcdc      	.DB  0xE,0x6,0x6,0x26,0x2C,0x4C,0xDC,0xBC
+00009a 7878
+00009b 7878
+00009c b038
+00009d 5000      	.DB  0x78,0x78,0x78,0x78,0x38,0xB0,0x0,0x50
+00009e 0000
+00009f 0000
+0000a0 0000
+0000a1 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0000a2 0000
+0000a3 0000
+0000a4 0000
+0000a5 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0000a6 0000
+0000a7 0000
+0000a8 0000
+0000a9 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0000aa 0000
+0000ab 0000
+0000ac 0000
+0000ad 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0000ae 0000
+0000af 0000
+0000b0 0000
+0000b1 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0000b2 0000
+0000b3 0000
+0000b4 c000
+0000b5 e0e0      	.DB  0x0,0x0,0x0,0x0,0x0,0xC0,0xE0,0xE0
+0000b6 f0c0
+0000b7 f0f0
+0000b8 c0c0
+0000b9 8000      	.DB  0xC0,0xF0,0xF0,0xF0,0xC0,0xC0,0x0,0x80
+0000ba 0000
+0000bb 0000
+0000bc 0000
+0000bd 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0000be e0c0
+0000bf fcf2
+0000c0 3efc
+0000c1 075f      	.DB  0xC0,0xE0,0xF2,0xFC,0xFC,0x3E,0x5F,0x7
+0000c2 0307
+0000c3 0101
+0000c4 8100
+0000c5 c080      	.DB  0x7,0x3,0x1,0x1,0x0,0x81,0x80,0xC0
+0000c6 0080
+0000c7 0000
+0000c8 0000
+0000c9 0000      	.DB  0x80,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0000ca 0000
+0000cb 0000
+0000cc 0000
+0000cd 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0000ce 0000
+0000cf e000
+0000d0 c0c0
+0000d1 80c0      	.DB  0x0,0x0,0x0,0xE0,0xC0,0xC0,0xC0,0x80
+0000d2 0000
+0000d3 0100
+0000d4 0301
+0000d5 0707      	.DB  0x0,0x0,0x0,0x1,0x1,0x3,0x7,0x7
+0000d6 0f07
+0000d7 fc3e
+0000d8 f0f8
+0000d9 00e0      	.DB  0x7,0xF,0x3E,0xFC,0xF8,0xF0,0xE0,0x0
+0000da 0100
+0000db 0100
+0000dc 0000
+0000dd 0000      	.DB  0x0,0x1,0x0,0x1,0x0,0x0,0x0,0x0
+0000de 0000
+0000df 0000
+0000e0 0000
+0000e1 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0000e2 0000
+0000e3 0000
+0000e4 0000
+0000e5 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0000e6 0000
+0000e7 0000
+0000e8 0000
+0000e9 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0000ea 0000
+0000eb 0000
+0000ec 0000
+0000ed 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0000ee 0000
+0000ef 0000
+0000f0 0000
+0000f1 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0000f2 0800
+0000f3 0e00
+0000f4 1f1e
+0000f5 3f3f      	.DB  0x0,0x8,0x0,0xE,0x1E,0x1F,0x3F,0x3F
+0000f6 ff7f
+0000f7 ffff
+0000f8 ffff
+0000f9 fcff      	.DB  0x7F,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFC
+0000fa fcfd
+0000fb e6ff
+0000fc c0f3
+0000fd 80a0      	.DB  0xFD,0xFC,0xFF,0xE6,0xF3,0xC0,0xA0,0x80
+0000fe 0747
+0000ff ff3f
+000100 f0ff
+000101 e8e0      	.DB  0x47,0x7,0x3F,0xFF,0xFF,0xF0,0xE0,0xE8
+000102 1898
+000103 0018
+000104 0700
+000105 0707      	.DB  0x98,0x18,0x18,0x0,0x0,0x7,0x7,0x7
+000106 0607
+000107 0001
+000108 0000
+000109 1802      	.DB  0x7,0x6,0x1,0x0,0x0,0x0,0x2,0x18
+00010a 1818
+00010b 1010
+00010c 1818
+00010d 0000      	.DB  0x18,0x18,0x10,0x10,0x18,0x18,0x0,0x0
+00010e 0000
+00010f 0700
+000110 0707
+000111 1307      	.DB  0x0,0x0,0x0,0x7,0x7,0x7,0x7,0x13
+000112 0818
+000113 1818
+000114 9000
+000115 c080      	.DB  0x18,0x8,0x18,0x18,0x0,0x90,0x80,0xC0
+000116 f8e0
+000117 fffc
+000118 1f7f
+000119 000f      	.DB  0xE0,0xF8,0xFC,0xFF,0x7F,0x1F,0xF,0x0
+00011a 0000
+00011b 0000
+00011c 0000
+00011d 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00011e 0000
+00011f 0000
+000120 0000
+000121 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000122 0000
+000123 0000
+000124 0000
+000125 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000126 0000
+000127 0000
+000128 0000
+000129 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00012a 0000
+00012b 0000
+00012c 0000
+00012d 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00012e 0000
+00012f 0000
+000130 0000
+000131 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000132 0000
+000133 0000
+000134 0000
+000135 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000136 0000
+000137 0000
+000138 0501
+000139 0b01      	.DB  0x0,0x0,0x0,0x0,0x1,0x5,0x1,0xB
+00013a 0707
+00013b 0717
+00013c 0f3f
+00013d 1f2f      	.DB  0x7,0x7,0x17,0x7,0x3F,0xF,0x2F,0x1F
+00013e 1f1f
+00013f 3e1f
+000140 3c3e
+000141 3b3e      	.DB  0x1F,0x1F,0x1F,0x3E,0x3E,0x3C,0x3E,0x3B
+000142 7b7b
+000143 7f7f
+000144 feff
+000145 fcfc      	.DB  0x7B,0x7B,0x7F,0x7F,0xFF,0xFE,0xFC,0xFC
+000146 fcfc
+000147 f8fc
+000148 f8f8
+000149 f8f8      	.DB  0xFC,0xFC,0xFC,0xF8,0xF8,0xF8,0xF8,0xF8
+00014a f0f0
+00014b f0f0
+00014c f0f0
+00014d f8f8      	.DB  0xF0,0xF0,0xF0,0xF0,0xF0,0xF0,0xF8,0xF8
+00014e f8f8
+00014f fcfc
+000150 fcfc
+000151 fcfc      	.DB  0xF8,0xF8,0xFC,0xFC,0xFC,0xFC,0xFC,0xFC
+000152 ecfc
+000153 9fcf
+000154 079f
+000155 0387      	.DB  0xFC,0xEC,0xCF,0x9F,0x9F,0x7,0x87,0x3
+000156 0101
+000157 0001
+000158 0000
+000159 0000      	.DB  0x1,0x1,0x1,0x0,0x0,0x0,0x0,0x0
+00015a 0000
+00015b 0000
+00015c 0000
+00015d 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00015e 0000
+00015f 0000
+000160 0000
+000161 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000162 0000
+000163 0000
+000164 0000
+000165 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000166 0000
+000167 0000
+000168 0000
+000169 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00016a 0000
+00016b 0000
+00016c 0000
+00016d 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00016e 0000
+00016f 0000
+000170 0000
+000171 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000172 0000
+000173 0000
+000174 0000
+000175 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000176 0000
+000177 0000
+000178 0000
+000179 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00017a 0000
+00017b 0000
+00017c 0000
+00017d 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00017e 0000
+00017f 0000
+000180 0000
+000181 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000182 1000
+000183 fff0
+000184 ffff
+000185 ffff      	.DB  0x0,0x10,0xF0,0xFF,0xFF,0xFF,0xFF,0xFF
+000186 ffff
+000187 ffff
+000188 ffff
+000189 ffff      	.DB  0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
+00018a ffff
+00018b ffff
+00018c ffff
+00018d ffff      	.DB  0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
+00018e ffff
+00018f ffff
+000190 ffff
+000191 ffff      	.DB  0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
+000192 7f9f
+000193 ff7f
+000194 ffff
+000195 fcff      	.DB  0x9F,0x7F,0x7F,0xFF,0xFF,0xFF,0xFF,0xFC
+000196 f8fc
+000197 e0f0
+000198 80d0
+000199 0000      	.DB  0xFC,0xF8,0xF0,0xE0,0xD0,0x80,0x0,0x0
+00019a 0000
+00019b 0000
+00019c 0000
+00019d 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00019e 0000
+00019f 0000
+0001a0 0000
+0001a1 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0001a2 0000
+0001a3 0000
+0001a4 0000
+0001a5 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0001a6 0000
+0001a7 0000
+0001a8 0000
+0001a9 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0001aa 0000
+0001ab 0000
+0001ac 0000
+0001ad 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0001ae 0000
+0001af 0000
+0001b0 0000
+0001b1 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0001b2 0000
+0001b3 0000
+0001b4 0000
+0001b5 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0001b6 0000
+0001b7 0000
+0001b8 0000
+0001b9 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0001ba 0000
+0001bb 0000
+0001bc 0080
+0001bd 0000      	.DB  0x0,0x0,0x0,0x0,0x80,0x0,0x0,0x0
+0001be 8000
+0001bf 0000
+0001c0 0000
+0001c1 2080      	.DB  0x0,0x80,0x0,0x0,0x0,0x0,0x80,0x20
+0001c2 ff81
+0001c3 ffff
+0001c4 ffff
+0001c5 ffff      	.DB  0x81,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
+0001c6 ffff
+0001c7 7fff
+0001c8 0105
+0001c9 0000      	.DB  0xFF,0xFF,0xFF,0x7F,0x5,0x1,0x0,0x0
+0001ca 0000
+0001cb 0000
+0001cc 0101
+0001cd ff03      	.DB  0x0,0x0,0x0,0x0,0x1,0x1,0x3,0xFF
+0001ce ffff
+0001cf ffff
+0001d0 ffff
+0001d1 ffff      	.DB  0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
+0001d2 e0fd
+0001d3 8300
+0001d4 0f0f
+0001d5 0f0f      	.DB  0xFD,0xE0,0x0,0x83,0xF,0xF,0xF,0xF
+0001d6 0f0f
+0001d7 0f0f
+0001d8 1707
+0001d9 0700      	.DB  0xF,0xF,0xF,0xF,0x7,0x17,0x0,0x7
+0001da 0000
+0001db 0000
+0001dc 0000
+0001dd 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0001de 0000
+0001df 0000
+0001e0 0000
+0001e1 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0001e2 0000
+0001e3 0000
+0001e4 0000
+0001e5 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0001e6 0000
+0001e7 0000
+0001e8 0000
+0001e9 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0001ea 0000
+0001eb 0000
+0001ec 0000
+0001ed 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0001ee 0000
+0001ef 0000
+0001f0 0000
+0001f1 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0001f2 0000
+0001f3 0000
+0001f4 0000
+0001f5 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0001f6 0000
+0001f7 0301
+0001f8 0202
+0001f9 0202      	.DB  0x0,0x0,0x1,0x3,0x2,0x2,0x2,0x2
+0001fa 0002
+0001fb 0000
+0001fc 0600
+0001fd 0706      	.DB  0x2,0x0,0x0,0x0,0x0,0x6,0x6,0x7
+0001fe 0607
+0001ff 0606
+000200 0206
+000201 0302      	.DB  0x7,0x6,0x6,0x6,0x6,0x2,0x2,0x3
+000202 0303
+000203 0303
+000204 0303
+000205 0303      	.DB  0x3,0x3,0x3,0x3,0x3,0x3,0x3,0x3
+000206 0303
+000207 0203
+000208 0202
+000209 0000      	.DB  0x3,0x3,0x3,0x2,0x2,0x2,0x0,0x0
+00020a 0000
+00020b 0000
+00020c 0200
+00020d 0202      	.DB  0x0,0x0,0x0,0x0,0x0,0x2,0x2,0x2
+00020e 0303
+00020f 0303
+000210 0303
+000211 0303      	.DB  0x3,0x3,0x3,0x3,0x3,0x3,0x3,0x3
+000212 0303
+000213 0703
+000214 0606
+000215 0606      	.DB  0x3,0x3,0x3,0x7,0x6,0x6,0x6,0x6
+000216 0606
+000217 0000
+000218 0600
+000219 0606      	.DB  0x6,0x6,0x0,0x0,0x0,0x6,0x6,0x6
+00021a 0302
+00021b 0000
+00021c 0000
+00021d 0000      	.DB  0x2,0x3,0x0,0x0,0x0,0x0,0x0,0x0
+00021e 0000
+00021f 0000
+000220 0000
+000221 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000222 0000
+000223 0000
+000224 0000
+000225 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000226 0000
+000227 0000
+000228 0000
+000229 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00022a 0000
+00022b 0000      	.DB  0x0,0x0,0x0,0x0
+                 _test2:
+00022c 0080
+00022d 0040
+00022e 0000
+00022f 0000      	.DB  0x80,0x0,0x40,0x0,0x0,0x0,0x0,0x0
+000230 0000
+000231 0000
+000232 0000
+000233 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000234 0000
+000235 0000
+000236 0000
+000237 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000238 0000
+000239 0000
+00023a 0000
+00023b 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00023c 0000
+00023d 0000
+00023e 0000
+00023f 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000240 0000
+000241 0000
+000242 0000
+000243 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000244 0000
+000245 0000
+000246 0000
+000247 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000248 0000
+000249 0000
+00024a 0000
+00024b 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00024c 0000
+00024d 0000
+00024e 0000
+00024f 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000250 0000
+000251 0000
+000252 0000
+000253 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000254 0000
+000255 0000
+000256 0000
+000257 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000258 0000
+000259 0000
+00025a 0000
+00025b 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00025c 0000
+00025d 0000
+00025e 0000
+00025f 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000260 0000
+000261 0000
+000262 0000
+000263 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000264 0000
+000265 0000
+000266 0000
+000267 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000268 0000
+000269 0000
+00026a 0000
+00026b 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00026c 0000
+00026d 0001
+00026e 0000
+00026f 0000      	.DB  0x0,0x0,0x1,0x0,0x0,0x0,0x0,0x0
+000270 0000
+000271 0000
+000272 0000
+000273 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000274 0000
+000275 0000
+000276 0000
+000277 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000278 0000
+000279 0000
+00027a 0000
+00027b 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00027c 0000
+00027d 0000
+00027e 0000
+00027f 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000280 0000
+000281 0000
+000282 0000
+000283 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000284 8080
+000285 c080
+000286 d0c0
+000287 70e0      	.DB  0x80,0x80,0x80,0xC0,0xC0,0xD0,0xE0,0x70
+000288 7868
+000289 3060
+00028a 3030
+00028b 7030      	.DB  0x68,0x78,0x60,0x30,0x30,0x30,0x30,0x70
+00028c 3030
+00028d 3030
+00028e 3030
+00028f 3030      	.DB  0x30,0x30,0x30,0x30,0x30,0x30,0x30,0x30
+000290 3030
+000291 7030
+000292 7c78
+000293 7e7e      	.DB  0x30,0x30,0x30,0x70,0x78,0x7C,0x7E,0x7E
+000294 de7e
+000295 c6f6
+000296 86c7
+000297 8e86      	.DB  0x7E,0xDE,0xF6,0xC6,0xC7,0x86,0x86,0x8E
+000298 060e
+000299 2606
+00029a 4c2c
+00029b bcdc      	.DB  0xE,0x6,0x6,0x26,0x2C,0x4C,0xDC,0xBC
+00029c 7878
+00029d 7878
+00029e b038
+00029f 5000      	.DB  0x78,0x78,0x78,0x78,0x38,0xB0,0x0,0x50
+0002a0 0000
+0002a1 0000
+0002a2 0000
+0002a3 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002a4 0000
+0002a5 0000
+0002a6 0000
+0002a7 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002a8 0000
+0002a9 0000
+0002aa 0000
+0002ab 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002ac 0000
+0002ad 0000
+0002ae 0000
+0002af 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002b0 0000
+0002b1 0000
+0002b2 0000
+0002b3 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002b4 0000
+0002b5 0000
+0002b6 0000
+0002b7 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002b8 0000
+0002b9 0000
+0002ba 0000
+0002bb 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002bc 0000
+0002bd 0000
+0002be 0000
+0002bf 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002c0 e0c0
+0002c1 fcf2
+0002c2 3efc
+0002c3 075f      	.DB  0xC0,0xE0,0xF2,0xFC,0xFC,0x3E,0x5F,0x7
+0002c4 0307
+0002c5 0101
+0002c6 8100
+0002c7 c080      	.DB  0x7,0x3,0x1,0x1,0x0,0x81,0x80,0xC0
+0002c8 0080
+0002c9 0000
+0002ca 0000
+0002cb 0000      	.DB  0x80,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002cc 0000
+0002cd 0000
+0002ce 0000
+0002cf 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002d0 0000
+0002d1 e000
+0002d2 c0c0
+0002d3 80c0      	.DB  0x0,0x0,0x0,0xE0,0xC0,0xC0,0xC0,0x80
+0002d4 0000
+0002d5 0100
+0002d6 0301
+0002d7 0707      	.DB  0x0,0x0,0x0,0x1,0x1,0x3,0x7,0x7
+0002d8 0f07
+0002d9 fc3e
+0002da f0f8
+0002db 00e0      	.DB  0x7,0xF,0x3E,0xFC,0xF8,0xF0,0xE0,0x0
+0002dc 0100
+0002dd 0100
+0002de 0000
+0002df 0000      	.DB  0x0,0x1,0x0,0x1,0x0,0x0,0x0,0x0
+0002e0 0000
+0002e1 0000
+0002e2 0000
+0002e3 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002e4 0000
+0002e5 0000
+0002e6 0000
+0002e7 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002e8 0000
+0002e9 0000
+0002ea 0000
+0002eb 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002ec 0000
+0002ed 0000
+0002ee 0000
+0002ef 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002f0 0000
+0002f1 0000
+0002f2 0000
+0002f3 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002f4 0000
+0002f5 0000
+0002f6 0000
+0002f7 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002f8 0000
+0002f9 0000
+0002fa 0000
+0002fb 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0002fc 0000
+0002fd 0000
+0002fe 0400
+0002ff 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x4,0x0,0x0
+000300 0707
+000301 ff3f
+000302 f0ff
+000303 e8e0      	.DB  0x7,0x7,0x3F,0xFF,0xFF,0xF0,0xE0,0xE8
+000304 1898
+000305 0018
+000306 0700
+000307 0707      	.DB  0x98,0x18,0x18,0x0,0x0,0x7,0x7,0x7
+000308 0607
+000309 0001
+00030a 0000
+00030b 1802      	.DB  0x7,0x6,0x1,0x0,0x0,0x0,0x2,0x18
+00030c 1818
+00030d 1010
+00030e 1818
+00030f 0000      	.DB  0x18,0x18,0x10,0x10,0x18,0x18,0x0,0x0
+000310 0000
+000311 0700
+000312 0707
+000313 1307      	.DB  0x0,0x0,0x0,0x7,0x7,0x7,0x7,0x13
+000314 0818
+000315 1818
+000316 9000
+000317 c080      	.DB  0x18,0x8,0x18,0x18,0x0,0x90,0x80,0xC0
+000318 f8e0
+000319 fffc
+00031a 1f7f
+00031b 000f      	.DB  0xE0,0xF8,0xFC,0xFF,0x7F,0x1F,0xF,0x0
+00031c 0000
+00031d 0000
+00031e 0000
+00031f 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000320 0000
+000321 0000
+000322 0000
+000323 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000324 0000
+000325 0000
+000326 0000
+000327 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000328 0000
+000329 0000
+00032a 0000
+00032b 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00032c 0000
+00032d 0000
+00032e 0000
+00032f 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000330 0000
+000331 0000
+000332 0000
+000333 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000334 0000
+000335 0000
+000336 0000
+000337 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000338 0000
+000339 0000
+00033a 0000
+00033b 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00033c 0000
+00033d 0000
+00033e 0000
+00033f 0080      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x80,0x0
+000340 0080
+000341 0000
+000342 8000
+000343 8180      	.DB  0x80,0x0,0x0,0x0,0x0,0x80,0x80,0x81
+000344 8383
+000345 87c3
+000346 febf
+000347 fcfc      	.DB  0x83,0x83,0xC3,0x87,0xBF,0xFE,0xFC,0xFC
+000348 fcfc
+000349 f8fc
+00034a f8f8
+00034b f8f8      	.DB  0xFC,0xFC,0xFC,0xF8,0xF8,0xF8,0xF8,0xF8
+00034c f0f0
+00034d f0f0
+00034e f0f0
+00034f f8f8      	.DB  0xF0,0xF0,0xF0,0xF0,0xF0,0xF0,0xF8,0xF8
+000350 f8f8
+000351 fcfc
+000352 fcfc
+000353 fcfc      	.DB  0xF8,0xF8,0xFC,0xFC,0xFC,0xFC,0xFC,0xFC
+000354 ecfc
+000355 9fcf
+000356 079f
+000357 0387      	.DB  0xFC,0xEC,0xCF,0x9F,0x9F,0x7,0x87,0x3
+000358 0101
+000359 0001
+00035a 0000
+00035b 0000      	.DB  0x1,0x1,0x1,0x0,0x0,0x0,0x0,0x0
+00035c 0000
+00035d 0000
+00035e 0000
+00035f 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000360 0000
+000361 0000
+000362 0000
+000363 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000364 0000
+000365 0000
+000366 0000
+000367 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000368 0000
+000369 0000
+00036a 0000
+00036b 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00036c 0000
+00036d 0000
+00036e 0000
+00036f 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000370 0000
+000371 0000
+000372 0000
+000373 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000374 0000
+000375 0000
+000376 0000
+000377 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000378 8080
+000379 e0c0
+00037a e0e0
+00037b f4f0      	.DB  0x80,0x80,0xC0,0xE0,0xE0,0xE0,0xF0,0xF4
+00037c faf0
+00037d fcfc
+00037e fcfd
+00037f 7eff      	.DB  0xF0,0xFA,0xFC,0xFC,0xFD,0xFC,0xFF,0x7E
+000380 3fbe
+000381 1f5f
+000382 0f1f
+000383 170f      	.DB  0xBE,0x3F,0x5F,0x1F,0x1F,0xF,0xF,0x17
+000384 1707
+000385 fff7
+000386 ffff
+000387 ffff      	.DB  0x7,0x17,0xF7,0xFF,0xFF,0xFF,0xFF,0xFF
+000388 ffff
+000389 ffff
+00038a ffff
+00038b ffff      	.DB  0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
+00038c ffff
+00038d ffff
+00038e ffff
+00038f ffff      	.DB  0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
+000390 ffff
+000391 ffff
+000392 ffff
+000393 ffff      	.DB  0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
+000394 7f9f
+000395 ff7f
+000396 ffff
+000397 fcff      	.DB  0x9F,0x7F,0x7F,0xFF,0xFF,0xFF,0xFF,0xFC
+000398 f8fc
+000399 e0f0
+00039a 80d0
+00039b 0000      	.DB  0xFC,0xF8,0xF0,0xE0,0xD0,0x80,0x0,0x0
+00039c 0000
+00039d 0000
+00039e 0000
+00039f 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0003a0 0000
+0003a1 0000
+0003a2 0000
+0003a3 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0003a4 0000
+0003a5 0000
+0003a6 0000
+0003a7 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0003a8 0000
+0003a9 0000
+0003aa 0000
+0003ab 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0003ac 0000
+0003ad 0000
+0003ae 0000
+0003af 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0003b0 0000
+0003b1 0000
+0003b2 0000
+0003b3 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0003b4 0000
+0003b5 0200
+0003b6 0e00
+0003b7 7f0f      	.DB  0x0,0x0,0x0,0x2,0x0,0xE,0xF,0x7F
+0003b8 ffff
+0003b9 ff7f
+0003ba ffff
+0003bb 7f7f      	.DB  0xFF,0xFF,0x7F,0xFF,0xFF,0xFF,0x7F,0x7F
+0003bc 271f
+0003bd 0717
+0003be 0c9f
+0003bf 0001      	.DB  0x1F,0x27,0x17,0x7,0x9F,0xC,0x1,0x0
+0003c0 8000
+0003c1 0000
+0003c2 0000
+0003c3 2080      	.DB  0x0,0x80,0x0,0x0,0x0,0x0,0x80,0x20
+0003c4 ff81
+0003c5 ffff
+0003c6 ffff
+0003c7 ffff      	.DB  0x81,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
+0003c8 ffff
+0003c9 7fff
+0003ca 0105
+0003cb 0000      	.DB  0xFF,0xFF,0xFF,0x7F,0x5,0x1,0x0,0x0
+0003cc 0000
+0003cd 0000
+0003ce 0101
+0003cf ff03      	.DB  0x0,0x0,0x0,0x0,0x1,0x1,0x3,0xFF
+0003d0 ffff
+0003d1 ffff
+0003d2 ffff
+0003d3 ffff      	.DB  0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
+0003d4 e0fd
+0003d5 8300
+0003d6 0f0f
+0003d7 0f0f      	.DB  0xFD,0xE0,0x0,0x83,0xF,0xF,0xF,0xF
+0003d8 0f0f
+0003d9 0f0f
+0003da 1707
+0003db 0700      	.DB  0xF,0xF,0xF,0xF,0x7,0x17,0x0,0x7
+0003dc 0000
+0003dd 0000
+0003de 0000
+0003df 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0003e0 0000
+0003e1 0000
+0003e2 0000
+0003e3 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0003e4 0000
+0003e5 0000
+0003e6 0000
+0003e7 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0003e8 0000
+0003e9 0000
+0003ea 0000
+0003eb 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0003ec 0000
+0003ed 0000
+0003ee 0000
+0003ef 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0003f0 0000
+0003f1 0000
+0003f2 0000
+0003f3 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0003f4 0000
+0003f5 0000
+0003f6 0000
+0003f7 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+0003f8 0000
+0003f9 0100
+0003fa 0101
+0003fb 0000      	.DB  0x0,0x0,0x0,0x1,0x1,0x1,0x0,0x0
+0003fc 0000
+0003fd 0000
+0003fe 0600
+0003ff 0706      	.DB  0x0,0x0,0x0,0x0,0x0,0x6,0x6,0x7
+000400 0607
+000401 0606
+000402 0206
+000403 0302      	.DB  0x7,0x6,0x6,0x6,0x6,0x2,0x2,0x3
+000404 0303
+000405 0303
+000406 0303
+000407 0303      	.DB  0x3,0x3,0x3,0x3,0x3,0x3,0x3,0x3
+000408 0303
+000409 0203
+00040a 0202
+00040b 0000      	.DB  0x3,0x3,0x3,0x2,0x2,0x2,0x0,0x0
+00040c 0000
+00040d 0000
+00040e 0200
+00040f 0202      	.DB  0x0,0x0,0x0,0x0,0x0,0x2,0x2,0x2
+000410 0303
+000411 0303
+000412 0303
+000413 0303      	.DB  0x3,0x3,0x3,0x3,0x3,0x3,0x3,0x3
+000414 0303
+000415 0703
+000416 0606
+000417 0606      	.DB  0x3,0x3,0x3,0x7,0x6,0x6,0x6,0x6
+000418 0606
+000419 0000
+00041a 0600
+00041b 0606      	.DB  0x6,0x6,0x0,0x0,0x0,0x6,0x6,0x6
+00041c 0302
+00041d 0000
+00041e 0000
+00041f 0000      	.DB  0x2,0x3,0x0,0x0,0x0,0x0,0x0,0x0
+000420 0000
+000421 0000
+000422 0000
+000423 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000424 0000
+000425 0000
+000426 0000
+000427 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+000428 0000
+000429 0000
+00042a 0000
+00042b 0000      	.DB  0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0
+00042c 0000
+00042d 0000      	.DB  0x0,0x0,0x0,0x0
+                 _font5x7:
+00042e 0705
+00042f 6020
+000430 0000
+000431 0000      	.DB  0x5,0x7,0x20,0x60,0x0,0x0,0x0,0x0
+000432 0000
+000433 5f00
+000434 0000
+000435 0700      	.DB  0x0,0x0,0x0,0x5F,0x0,0x0,0x0,0x7
+000436 0700
+000437 1400
+000438 147f
+000439 147f      	.DB  0x0,0x7,0x0,0x14,0x7F,0x14,0x7F,0x14
+00043a 2a24
+00043b 2a7f
+00043c 2312
+00043d 0813      	.DB  0x24,0x2A,0x7F,0x2A,0x12,0x23,0x13,0x8
+00043e 6264
+00043f 4936
+000440 2255
+000441 0050      	.DB  0x64,0x62,0x36,0x49,0x55,0x22,0x50,0x0
+000442 0305
+000443 0000
+000444 1c00
+000445 4122      	.DB  0x5,0x3,0x0,0x0,0x0,0x1C,0x22,0x41
+000446 0000
+000447 2241
+000448 001c
+000449 2a08      	.DB  0x0,0x0,0x41,0x22,0x1C,0x0,0x8,0x2A
+00044a 2a1c
+00044b 0808
+00044c 3e08
+00044d 0808      	.DB  0x1C,0x2A,0x8,0x8,0x8,0x3E,0x8,0x8
+00044e 5000
+00044f 0030
+000450 0800
+000451 0808      	.DB  0x0,0x50,0x30,0x0,0x0,0x8,0x8,0x8
+000452 0808
+000453 3000
+000454 0030
+000455 2000      	.DB  0x8,0x8,0x0,0x30,0x30,0x0,0x0,0x20
+000456 0810
+000457 0204
+000458 513e
+000459 4549      	.DB  0x10,0x8,0x4,0x2,0x3E,0x51,0x49,0x45
+00045a 003e
+00045b 7f42
+00045c 0040
+00045d 6142      	.DB  0x3E,0x0,0x42,0x7F,0x40,0x0,0x42,0x61
+00045e 4951
+00045f 2146
+000460 4541
+000461 314b      	.DB  0x51,0x49,0x46,0x21,0x41,0x45,0x4B,0x31
+000462 1418
+000463 7f12
+000464 2710
+000465 4545      	.DB  0x18,0x14,0x12,0x7F,0x10,0x27,0x45,0x45
+000466 3945
+000467 4a3c
+000468 4949
+000469 0130      	.DB  0x45,0x39,0x3C,0x4A,0x49,0x49,0x30,0x1
+00046a 0971
+00046b 0305
+00046c 4936
+00046d 4949      	.DB  0x71,0x9,0x5,0x3,0x36,0x49,0x49,0x49
+00046e 0636
+00046f 4949
+000470 1e29
+000471 3600      	.DB  0x36,0x6,0x49,0x49,0x29,0x1E,0x0,0x36
+000472 0036
+000473 0000
+000474 3656
+000475 0000      	.DB  0x36,0x0,0x0,0x0,0x56,0x36,0x0,0x0
+000476 0800
+000477 2214
+000478 1441
+000479 1414      	.DB  0x0,0x8,0x14,0x22,0x41,0x14,0x14,0x14
+00047a 1414
+00047b 2241
+00047c 0814
+00047d 0200      	.DB  0x14,0x14,0x41,0x22,0x14,0x8,0x0,0x2
+00047e 5101
+00047f 0609
+000480 4932
+000481 4179      	.DB  0x1,0x51,0x9,0x6,0x32,0x49,0x79,0x41
+000482 7e3e
+000483 1111
+000484 7e11
+000485 497f      	.DB  0x3E,0x7E,0x11,0x11,0x11,0x7E,0x7F,0x49
+000486 4949
+000487 3e36
+000488 4141
+000489 2241      	.DB  0x49,0x49,0x36,0x3E,0x41,0x41,0x41,0x22
+00048a 417f
+00048b 2241
+00048c 7f1c
+00048d 4949      	.DB  0x7F,0x41,0x41,0x22,0x1C,0x7F,0x49,0x49
+00048e 4149
+00048f 097f
+000490 0109
+000491 3e01      	.DB  0x49,0x41,0x7F,0x9,0x9,0x1,0x1,0x3E
+000492 4141
+000493 3251
+000494 087f
+000495 0808      	.DB  0x41,0x41,0x51,0x32,0x7F,0x8,0x8,0x8
+000496 007f
+000497 7f41
+000498 0041
+000499 4020      	.DB  0x7F,0x0,0x41,0x7F,0x41,0x0,0x20,0x40
+00049a 3f41
+00049b 7f01
+00049c 1408
+00049d 4122      	.DB  0x41,0x3F,0x1,0x7F,0x8,0x14,0x22,0x41
+00049e 407f
+00049f 4040
+0004a0 7f40
+0004a1 0402      	.DB  0x7F,0x40,0x40,0x40,0x40,0x7F,0x2,0x4
+0004a2 7f02
+0004a3 047f
+0004a4 1008
+0004a5 3e7f      	.DB  0x2,0x7F,0x7F,0x4,0x8,0x10,0x7F,0x3E
+0004a6 4141
+0004a7 3e41
+0004a8 097f
+0004a9 0909      	.DB  0x41,0x41,0x41,0x3E,0x7F,0x9,0x9,0x9
+0004aa 3e06
+0004ab 5141
+0004ac 5e21
+0004ad 097f      	.DB  0x6,0x3E,0x41,0x51,0x21,0x5E,0x7F,0x9
+0004ae 2919
+0004af 4646
+0004b0 4949
+0004b1 3149      	.DB  0x19,0x29,0x46,0x46,0x49,0x49,0x49,0x31
+0004b2 0101
+0004b3 017f
+0004b4 3f01
+0004b5 4040      	.DB  0x1,0x1,0x7F,0x1,0x1,0x3F,0x40,0x40
+0004b6 3f40
+0004b7 201f
+0004b8 2040
+0004b9 7f1f      	.DB  0x40,0x3F,0x1F,0x20,0x40,0x20,0x1F,0x7F
+0004ba 1820
+0004bb 7f20
+0004bc 1463
+0004bd 1408      	.DB  0x20,0x18,0x20,0x7F,0x63,0x14,0x8,0x14
+0004be 0363
+0004bf 7804
+0004c0 0304
+0004c1 5161      	.DB  0x63,0x3,0x4,0x78,0x4,0x3,0x61,0x51
+0004c2 4549
+0004c3 0043
+0004c4 7f00
+0004c5 4141      	.DB  0x49,0x45,0x43,0x0,0x0,0x7F,0x41,0x41
+0004c6 0402
+0004c7 1008
+0004c8 4120
+0004c9 7f41      	.DB  0x2,0x4,0x8,0x10,0x20,0x41,0x41,0x7F
+0004ca 0000
+0004cb 0204
+0004cc 0201
+0004cd 4004      	.DB  0x0,0x0,0x4,0x2,0x1,0x2,0x4,0x40
+0004ce 4040
+0004cf 4040
+0004d0 0100
+0004d1 0402      	.DB  0x40,0x40,0x40,0x40,0x0,0x1,0x2,0x4
+0004d2 2000
+0004d3 5454
+0004d4 7854
+0004d5 487f      	.DB  0x0,0x20,0x54,0x54,0x54,0x78,0x7F,0x48
+0004d6 4444
+0004d7 3838
+0004d8 4444
+0004d9 2044      	.DB  0x44,0x44,0x38,0x38,0x44,0x44,0x44,0x20
+0004da 4438
+0004db 4844
+0004dc 387f
+0004dd 5454      	.DB  0x38,0x44,0x44,0x48,0x7F,0x38,0x54,0x54
+0004de 1854
+0004df 7e08
+0004e0 0109
+0004e1 0802      	.DB  0x54,0x18,0x8,0x7E,0x9,0x1,0x2,0x8
+0004e2 5414
+0004e3 3c54
+0004e4 087f
+0004e5 0404      	.DB  0x14,0x54,0x54,0x3C,0x7F,0x8,0x4,0x4
+0004e6 0078
+0004e7 7d44
+0004e8 0040
+0004e9 4020      	.DB  0x78,0x0,0x44,0x7D,0x40,0x0,0x20,0x40
+0004ea 3d44
+0004eb 0000
+0004ec 107f
+0004ed 4428      	.DB  0x44,0x3D,0x0,0x0,0x7F,0x10,0x28,0x44
+0004ee 4100
+0004ef 407f
+0004f0 7c00
+0004f1 1804      	.DB  0x0,0x41,0x7F,0x40,0x0,0x7C,0x4,0x18
+0004f2 7804
+0004f3 087c
+0004f4 0404
+0004f5 3878      	.DB  0x4,0x78,0x7C,0x8,0x4,0x4,0x78,0x38
+0004f6 4444
+0004f7 3844
+0004f8 147c
+0004f9 1414      	.DB  0x44,0x44,0x44,0x38,0x7C,0x14,0x14,0x14
+0004fa 0808
+0004fb 1414
+0004fc 7c18
+0004fd 087c      	.DB  0x8,0x8,0x14,0x14,0x18,0x7C,0x7C,0x8
+0004fe 0404
+0004ff 4808
+000500 5454
+000501 2054      	.DB  0x4,0x4,0x8,0x48,0x54,0x54,0x54,0x20
+000502 3f04
+000503 4044
+000504 3c20
+000505 4040      	.DB  0x4,0x3F,0x44,0x40,0x20,0x3C,0x40,0x40
+000506 7c20
+000507 201c
+000508 2040
+000509 3c1c      	.DB  0x20,0x7C,0x1C,0x20,0x40,0x20,0x1C,0x3C
+00050a 3040
+00050b 3c40
+00050c 2844
+00050d 2810      	.DB  0x40,0x30,0x40,0x3C,0x44,0x28,0x10,0x28
+00050e 0c44
+00050f 5050
+000510 3c50
+000511 6444      	.DB  0x44,0xC,0x50,0x50,0x50,0x3C,0x44,0x64
+000512 4c54
+000513 0044
+000514 3608
+000515 0041      	.DB  0x54,0x4C,0x44,0x0,0x8,0x36,0x41,0x0
+000516 0000
+000517 007f
+000518 0000
+000519 3641      	.DB  0x0,0x0,0x7F,0x0,0x0,0x0,0x41,0x36
+00051a 0008
+00051b 0102
+00051c 0402
+00051d 7f02      	.DB  0x8,0x0,0x2,0x1,0x2,0x4,0x2,0x7F
+00051e 4141
+00051f 7f41      	.DB  0x41,0x41,0x41,0x7F
+                 _tbl10_G100:
+000520 2710
+000521 03e8
+000522 0064
+000523 000a      	.DB  0x10,0x27,0xE8,0x3,0x64,0x0,0xA,0x0
+000524 0001      	.DB  0x1,0x0
+                 _tbl16_G100:
+000525 1000
+000526 0100
+000527 0010
+000528 0001      	.DB  0x0,0x10,0x0,0x1,0x10,0x0,0x1,0x0
+                 __glcd_mask:
+000529 0100
+00052a 0703
+00052b 1f0f
+00052c 7f3f      	.DB  0x0,0x1,0x3,0x7,0xF,0x1F,0x3F,0x7F
+C:\Users\amir_1\Desktop\micro_project _v3\micro_project_v2\MicroProject_40124603_40117503\Receiver_micro\Debug\List\receive.asm(1450): warning: .cseg .db misalignment - padding zero byte
+00052d 00ff      	.DB  0xFF
+                 
+                 ;GLOBAL REGISTER VARIABLES INITIALIZATION
+                 __REG_VARS:
+00052e 0000
+C:\Users\amir_1\Desktop\micro_project _v3\micro_project_v2\MicroProject_40124603_40117503\Receiver_micro\Debug\List\receive.asm(1454): warning: .cseg .db misalignment - padding zero byte
+00052f 0000      	.DB  0x0,0x0,0x0
+                 
+                 _0x6:
+000530 7563
+000531 7272
+000532 6e65
+000533 2074      	.DB  0x63,0x75,0x72,0x72,0x65,0x6E,0x74,0x20
+000534 6170
+000535 7373
+C:\Users\amir_1\Desktop\micro_project _v3\micro_project_v2\MicroProject_40124603_40117503\Receiver_micro\Debug\List\receive.asm(1458): warning: .cseg .db misalignment - padding zero byte
+000536 003a      	.DB  0x70,0x61,0x73,0x73,0x3A
+                 _0x7:
+000537 7361
+000538 6461
+000539 2069
+00053a 3034      	.DB  0x61,0x73,0x61,0x64,0x69,0x20,0x34,0x30
+00053b 3131
+00053c 3537
+00053d 3330
+00053e 7c20      	.DB  0x31,0x31,0x37,0x35,0x30,0x33,0x20,0x7C
+00053f 7320
+000540 6c6f
+000541 6965
+000542 616d      	.DB  0x20,0x73,0x6F,0x6C,0x65,0x69,0x6D,0x61
+000543 696e
+000544 3420
+000545 3130
+000546 3432      	.DB  0x6E,0x69,0x20,0x34,0x30,0x31,0x32,0x34
+000547 3036
+C:\Users\amir_1\Desktop\micro_project _v3\micro_project_v2\MicroProject_40124603_40117503\Receiver_micro\Debug\List\receive.asm(1464): warning: .cseg .db misalignment - padding zero byte
+000548 0033      	.DB  0x36,0x30,0x33
+                 _0x2020060:
+C:\Users\amir_1\Desktop\micro_project _v3\micro_project_v2\MicroProject_40124603_40117503\Receiver_micro\Debug\List\receive.asm(1466): warning: .cseg .db misalignment - padding zero byte
+000549 0001      	.DB  0x1
+                 _0x2020000:
+00054a 4e2d
+00054b 4e41
+00054c 4900
+00054d 464e      	.DB  0x2D,0x4E,0x41,0x4E,0x0,0x49,0x4E,0x46
+C:\Users\amir_1\Desktop\micro_project _v3\micro_project_v2\MicroProject_40124603_40117503\Receiver_micro\Debug\List\receive.asm(1469): warning: .cseg .db misalignment - padding zero byte
+00054e 0000      	.DB  0x0
+                 
+                 __GLOBAL_INI_TBL:
+00054f 0003      	.DW  0x03
+000550 0005      	.DW  0x05
+000551 0a5c      	.DW  __REG_VARS*2
+                 
+000552 000d      	.DW  0x0D
+000553 027d      	.DW  _current_pass
+000554 0a60      	.DW  _0x6*2
+                 
+000555 0023      	.DW  0x23
+000556 028b      	.DW  _message
+000557 0a6e      	.DW  _0x7*2
+                 
+000558 0001      	.DW  0x01
+000559 02b4      	.DW  __seed_G101
+00055a 0a92      	.DW  _0x2020060*2
+                 
+                 _0xFFFFFFFF:
+00055b 0000      	.DW  0
+                 
+                 #define __GLOBAL_INI_TBL_PRESENT 1
+                 
+                 __RESET:
+00055c 94f8      	CLI
+00055d 27ee      	CLR  R30
+00055e bbec      	OUT  EECR,R30
+                 
+                 ;INTERRUPT VECTORS ARE PLACED
+                 ;AT THE START OF FLASH
+00055f e0f1      	LDI  R31,1
+000560 bffb      	OUT  GICR,R31
+000561 bfeb      	OUT  GICR,R30
+000562 bfe5      	OUT  MCUCR,R30
+                 
+                 ;CLEAR R2-R14
+000563 e08d      	LDI  R24,(14-2)+1
+000564 e0a2      	LDI  R26,2
+000565 27bb      	CLR  R27
+                 __CLEAR_REG:
+000566 93ed      	ST   X+,R30
+000567 958a      	DEC  R24
+000568 f7e9      	BRNE __CLEAR_REG
+                 
+                 ;CLEAR SRAM
+000569 e080      	LDI  R24,LOW(__CLEAR_SRAM_SIZE)
+00056a e098      	LDI  R25,HIGH(__CLEAR_SRAM_SIZE)
+00056b e6a0      	LDI  R26,__SRAM_START
+                 __CLEAR_SRAM:
+00056c 93ed      	ST   X+,R30
+00056d 9701      	SBIW R24,1
+00056e f7e9      	BRNE __CLEAR_SRAM
+                 
+                 ;GLOBAL VARIABLES INITIALIZATION
+00056f e9ee      	LDI  R30,LOW(__GLOBAL_INI_TBL*2)
+000570 e0fa      	LDI  R31,HIGH(__GLOBAL_INI_TBL*2)
+                 __GLOBAL_INI_NEXT:
+000571 9185      	LPM  R24,Z+
+000572 9195      	LPM  R25,Z+
+000573 9700      	SBIW R24,0
+000574 f061      	BREQ __GLOBAL_INI_END
+000575 91a5      	LPM  R26,Z+
+000576 91b5      	LPM  R27,Z+
+000577 9005      	LPM  R0,Z+
+000578 9015      	LPM  R1,Z+
+000579 01bf      	MOVW R22,R30
+00057a 01f0      	MOVW R30,R0
+                 __GLOBAL_INI_LOOP:
+00057b 9005      	LPM  R0,Z+
+00057c 920d      	ST   X+,R0
+00057d 9701      	SBIW R24,1
+00057e f7e1      	BRNE __GLOBAL_INI_LOOP
+00057f 01fb      	MOVW R30,R22
+000580 cff0      	RJMP __GLOBAL_INI_NEXT
+                 __GLOBAL_INI_END:
+                 
+                 ;HARDWARE STACK POINTER INITIALIZATION
+000581 e5ef      	LDI  R30,LOW(__SRAM_END-__HEAP_SIZE)
+000582 bfed      	OUT  SPL,R30
+000583 e0e8      	LDI  R30,HIGH(__SRAM_END-__HEAP_SIZE)
+000584 bfee      	OUT  SPH,R30
+                 
+                 ;DATA STACK POINTER INITIALIZATION
+000585 e6c0      	LDI  R28,LOW(__SRAM_START+__DSTACK_SIZE)
+000586 e0d2      	LDI  R29,HIGH(__SRAM_START+__DSTACK_SIZE)
+                 
+000587 940c 064d 	JMP  _main
+                 
+                 	.ESEG
+                 	.ORG 0
+                 
+                 	.DSEG
+                 	.ORG 0x260
+                 
+                 	.CSEG
+                 ;#include <.\image1\frame1.h>
+                 ;#include <.\image2\frame2.h>
+                 ;
+                 ;// Libraries:
+                 ;#include <mega32.h>
+                 	#ifndef __SLEEP_DEFINED__
+                 	#define __SLEEP_DEFINED__
+                 	.EQU __se_bit=0x80
+                 	.EQU __sm_mask=0x70
+                 	.EQU __sm_powerdown=0x20
+                 	.EQU __sm_powersave=0x30
+                 	.EQU __sm_standby=0x60
+                 	.EQU __sm_ext_standby=0x70
+                 	.EQU __sm_adc_noise_red=0x10
+                 	.SET power_ctrl_reg=mcucr
+                 	#endif
+                 ;#include <io.h>
+                 ;#include <delay.h>
+                 ;#include <stdio.h>
+                 ;#include <stdlib.h>
+                 ;#include <string.h>
+                 ;
+                 ;// States
+                 ;#define FOSC 1000000
+                 ;#define BAUD 9600
+                 ;#define MYUBRR FOSC / 16 / BAUD - 1
+                 ;#define MAIN_STATE 0
+                 ;#define PASS_STATE 1
+                 ;
+                 ;char current_state = MAIN_STATE;
+                 ;// Graphic Display functions
+                 ;#include <glcd.h>
+                 ;// Font used for displaying text
+                 ;// on the graphic display
+                 ;#include <font5x7.h>
+                 ;
+                 ;// Declare your global variables here
+                 ;void g_lcd_init(){
+                 ; 0000 001B void g_lcd_init(){
+                 
+                 	.CSEG
+                 _g_lcd_init:
+                 ; .FSTART _g_lcd_init
+                 ; 0000 001C // Declare your local variables here
+                 ; 0000 001D // Variable used to store graphic display
+                 ; 0000 001E // controller initialization data
+                 ; 0000 001F GLCDINIT_t glcd_init_data;
+                 ; 0000 0020 
+                 ; 0000 0021 // Input/Output Ports initialization
+                 ; 0000 0022 // Port A initialization
+                 ; 0000 0023 // Function: Bit7=In Bit6=In Bit5=In Bit4=In Bit3=In Bit2=In Bit1=In Bit0=In
+                 ; 0000 0024 DDRA=(0<<DDA7) | (0<<DDA6) | (0<<DDA5) | (0<<DDA4) | (0<<DDA3) | (0<<DDA2) | (0<<DDA1) | (0<<DDA0);
+000589 9726      	SBIW R28,6
+                 ;	glcd_init_data -> Y+0
+00058a e0e0      	LDI  R30,LOW(0)
+00058b bbea      	OUT  0x1A,R30
+                 ; 0000 0025 // State: Bit7=T Bit6=T Bit5=T Bit4=T Bit3=T Bit2=T Bit1=T Bit0=T
+                 ; 0000 0026 PORTA=(0<<PORTA7) | (0<<PORTA6) | (0<<PORTA5) | (0<<PORTA4) | (0<<PORTA3) | (0<<PORTA2) | (0<<PORTA1) | (0<<PORTA0);
+00058c bbeb      	OUT  0x1B,R30
+                 ; 0000 0027 
+                 ; 0000 0028 // Port B initialization
+                 ; 0000 0029 // Function: Bit7=In Bit6=In Bit5=In Bit4=In Bit3=In Bit2=In Bit1=In Bit0=In
+                 ; 0000 002A DDRB=(0<<DDB7) | (0<<DDB6) | (0<<DDB5) | (0<<DDB4) | (0<<DDB3) | (0<<DDB2) | (0<<DDB1) | (0<<DDB0);
+00058d bbe7      	OUT  0x17,R30
+                 ; 0000 002B // State: Bit7=T Bit6=T Bit5=T Bit4=T Bit3=T Bit2=T Bit1=T Bit0=T
+                 ; 0000 002C PORTB=(0<<PORTB7) | (0<<PORTB6) | (0<<PORTB5) | (0<<PORTB4) | (0<<PORTB3) | (0<<PORTB2) | (0<<PORTB1) | (0<<PORTB0);
+00058e bbe8      	OUT  0x18,R30
+                 ; 0000 002D 
+                 ; 0000 002E // Clock source: System Clock
+                 ; 0000 002F // Clock value: Timer 0 Stopped
+                 ; 0000 0030 // Mode: Normal top=0xFF
+                 ; 0000 0031 // OC0 output: Disconnected
+                 ; 0000 0032 TCCR0=(0<<WGM00) | (0<<COM01) | (0<<COM00) | (0<<WGM01) | (0<<CS02) | (0<<CS01) | (0<<CS00);
+00058f bfe3      	OUT  0x33,R30
+                 ; 0000 0033 TCNT0=0x00;
+000590 bfe2      	OUT  0x32,R30
+                 ; 0000 0034 OCR0=0x00;
+000591 bfec      	OUT  0x3C,R30
+                 ; 0000 0035 
+                 ; 0000 0036 // Timer/Counter 1 initialization
+                 ; 0000 0037 // Clock source: System Clock
+                 ; 0000 0038 // Clock value: Timer1 Stopped
+                 ; 0000 0039 // Mode: Normal top=0xFFFF
+                 ; 0000 003A // OC1A output: Disconnected
+                 ; 0000 003B // OC1B output: Disconnected
+                 ; 0000 003C // Noise Canceler: Off
+                 ; 0000 003D // Input Capture on Falling Edge
+                 ; 0000 003E // Timer1 Overflow Interrupt: Off
+                 ; 0000 003F // Input Capture Interrupt: Off
+                 ; 0000 0040 // Compare A Match Interrupt: Off
+                 ; 0000 0041 // Compare B Match Interrupt: Off
+                 ; 0000 0042 TCCR1A=(0<<COM1A1) | (0<<COM1A0) | (0<<COM1B1) | (0<<COM1B0) | (0<<WGM11) | (0<<WGM10);
+000592 bdef      	OUT  0x2F,R30
+                 ; 0000 0043 TCCR1B=(0<<ICNC1) | (0<<ICES1) | (0<<WGM13) | (0<<WGM12) | (0<<CS12) | (0<<CS11) | (0<<CS10);
+000593 bdee      	OUT  0x2E,R30
+                 ; 0000 0044 TCNT1H=0x00;
+000594 bded      	OUT  0x2D,R30
+                 ; 0000 0045 TCNT1L=0x00;
+000595 bdec      	OUT  0x2C,R30
+                 ; 0000 0046 ICR1H=0x00;
+000596 bde7      	OUT  0x27,R30
+                 ; 0000 0047 ICR1L=0x00;
+000597 bde6      	OUT  0x26,R30
+                 ; 0000 0048 OCR1AH=0x00;
+000598 bdeb      	OUT  0x2B,R30
+                 ; 0000 0049 OCR1AL=0x00;
+000599 bdea      	OUT  0x2A,R30
+                 ; 0000 004A OCR1BH=0x00;
+00059a bde9      	OUT  0x29,R30
+                 ; 0000 004B OCR1BL=0x00;
+00059b bde8      	OUT  0x28,R30
+                 ; 0000 004C 
+                 ; 0000 004D // Timer/Counter 2 initialization
+                 ; 0000 004E // Clock source: System Clock
+                 ; 0000 004F // Clock value: Timer2 Stopped
+                 ; 0000 0050 // Mode: Normal top=0xFF
+                 ; 0000 0051 // OC2 output: Disconnected
+                 ; 0000 0052 ASSR=0<<AS2;
+00059c bde2      	OUT  0x22,R30
+                 ; 0000 0053 TCCR2=(0<<PWM2) | (0<<COM21) | (0<<COM20) | (0<<CTC2) | (0<<CS22) | (0<<CS21) | (0<<CS20);
+00059d bde5      	OUT  0x25,R30
+                 ; 0000 0054 TCNT2=0x00;
+00059e bde4      	OUT  0x24,R30
+                 ; 0000 0055 OCR2=0x00;
+00059f bde3      	OUT  0x23,R30
+                 ; 0000 0056 
+                 ; 0000 0057 // Timer(s)/Counter(s) Interrupt(s) initialization
+                 ; 0000 0058 TIMSK=(0<<OCIE2) | (0<<TOIE2) | (0<<TICIE1) | (0<<OCIE1A) | (0<<OCIE1B) | (0<<TOIE1) | (0<<OCIE0) | (0<<TOIE0);
+0005a0 bfe9      	OUT  0x39,R30
+                 ; 0000 0059 
+                 ; 0000 005A // External Interrupt(s) initialization
+                 ; 0000 005B // INT0: Off
+                 ; 0000 005C // INT1: Off
+                 ; 0000 005D // INT2: Off
+                 ; 0000 005E MCUCR=(0<<ISC11) | (0<<ISC10) | (0<<ISC01) | (0<<ISC00);
+0005a1 bfe5      	OUT  0x35,R30
+                 ; 0000 005F MCUCSR=(0<<ISC2);
+0005a2 bfe4      	OUT  0x34,R30
+                 ; 0000 0060 
+                 ; 0000 0061 // USART initialization
+                 ; 0000 0062 // USART disabled
+                 ; 0000 0063 UCSRB=(0<<RXCIE) | (0<<TXCIE) | (0<<UDRIE) | (0<<RXEN) | (0<<TXEN) | (0<<UCSZ2) | (0<<RXB8) | (0<<TXB8);
+0005a3 b9ea      	OUT  0xA,R30
+                 ; 0000 0064 
+                 ; 0000 0065 // Analog Comparator initialization
+                 ; 0000 0066 // Analog Comparator: Off
+                 ; 0000 0067 // The Analog Comparator's positive input is
+                 ; 0000 0068 // connected to the AIN0 pin
+                 ; 0000 0069 // The Analog Comparator's negative input is
+                 ; 0000 006A // connected to the AIN1 pin
+                 ; 0000 006B ACSR=(1<<ACD) | (0<<ACBG) | (0<<ACO) | (0<<ACI) | (0<<ACIE) | (0<<ACIC) | (0<<ACIS1) | (0<<ACIS0);
+0005a4 e8e0      	LDI  R30,LOW(128)
+0005a5 b9e8      	OUT  0x8,R30
+                 ; 0000 006C SFIOR=(0<<ACME);
+0005a6 e0e0      	LDI  R30,LOW(0)
+0005a7 bfe0      	OUT  0x30,R30
+                 ; 0000 006D 
+                 ; 0000 006E // ADC initialization
+                 ; 0000 006F // ADC disabled
+                 ; 0000 0070 ADCSRA=(0<<ADEN) | (0<<ADSC) | (0<<ADATE) | (0<<ADIF) | (0<<ADIE) | (0<<ADPS2) | (0<<ADPS1) | (0<<ADPS0);
+0005a8 b9e6      	OUT  0x6,R30
+                 ; 0000 0071 
+                 ; 0000 0072 // SPI initialization
+                 ; 0000 0073 // SPI disabled
+                 ; 0000 0074 SPCR=(0<<SPIE) | (0<<SPE) | (0<<DORD) | (0<<MSTR) | (0<<CPOL) | (0<<CPHA) | (0<<SPR1) | (0<<SPR0);
+0005a9 b9ed      	OUT  0xD,R30
+                 ; 0000 0075 
+                 ; 0000 0076 // TWI initialization
+                 ; 0000 0077 // TWI disabled
+                 ; 0000 0078 TWCR=(0<<TWEA) | (0<<TWSTA) | (0<<TWSTO) | (0<<TWEN) | (0<<TWIE);
+0005aa bfe6      	OUT  0x36,R30
+                 ; 0000 0079 
+                 ; 0000 007A // Graphic Display Controller initialization
+                 ; 0000 007B // The KS0108 connections are specified in the
+                 ; 0000 007C // Project|Configure|C Compiler|Libraries|Graphic Display menu:
+                 ; 0000 007D // DB0 - PORTA Bit 0
+                 ; 0000 007E // DB1 - PORTA Bit 1
+                 ; 0000 007F // DB2 - PORTA Bit 2
+                 ; 0000 0080 // DB3 - PORTA Bit 3
+                 ; 0000 0081 // DB4 - PORTA Bit 4
+                 ; 0000 0082 // DB5 - PORTA Bit 5
+                 ; 0000 0083 // DB6 - PORTA Bit 6
+                 ; 0000 0084 // DB7 - PORTA Bit 7
+                 ; 0000 0085 // E - PORTB Bit 2
+                 ; 0000 0086 // RD /WR - PORTB Bit 3
+                 ; 0000 0087 // RS - PORTB Bit 4
+                 ; 0000 0088 // /RST - PORTB Bit 5
+                 ; 0000 0089 // /CS1 - PORTB Bit 7
+                 ; 0000 008A // /CS2 - PORTB Bit 6
+                 ; 0000 008B 
+                 ; 0000 008C // Specify the current font for displaying text
+                 ; 0000 008D glcd_init_data.font=font5x7;
+0005ab e5ec      	LDI  R30,LOW(_font5x7*2)
+0005ac e0f8      	LDI  R31,HIGH(_font5x7*2)
+0005ad 83e8      	ST   Y,R30
+0005ae 83f9      	STD  Y+1,R31
+                 ; 0000 008E // No function is used for reading
+                 ; 0000 008F // image data from external memory
+                 ; 0000 0090 glcd_init_data.readxmem=NULL;
+0005af e0e0      	LDI  R30,LOW(0)
+0005b0 83ea      	STD  Y+2,R30
+0005b1 83eb      	STD  Y+2+1,R30
+                 ; 0000 0091 // No function is used for writing
+                 ; 0000 0092 // image data to external memory
+                 ; 0000 0093 glcd_init_data.writexmem=NULL;
+0005b2 83ec      	STD  Y+4,R30
+0005b3 83ed      	STD  Y+4+1,R30
+                 ; 0000 0094 
+                 ; 0000 0095 glcd_init(&glcd_init_data);
+0005b4 01de      	MOVW R26,R28
+0005b5 940e 0707 	CALL _glcd_init
+                 ; 0000 0096 }
+0005b7 940c 07c9 	JMP  _0x2120006
+                 ; .FEND
+                 ;// Initialization of USART_int
+                 ;void USART_Init(unsigned int ubrr)
+                 ; 0000 0099 {
+                 _USART_Init:
+                 ; .FSTART _USART_Init
+                 ; 0000 009A     UBRRH = (unsigned char)(ubrr >> 8);
+0005b9 93ba      	ST   -Y,R27
+0005ba 93aa      	ST   -Y,R26
+                 ;	ubrr -> Y+0
+0005bb 81e9      	LDD  R30,Y+1
+0005bc 70f0      	ANDI R31,HIGH(0x0)
+0005bd bde0      	OUT  0x20,R30
+                 ; 0000 009B     UBRRL = (unsigned char)ubrr;
+0005be 81e8      	LD   R30,Y
+0005bf b9e9      	OUT  0x9,R30
+                 ; 0000 009C 
+                 ; 0000 009D     UCSRB = (1 << RXEN) | (1 << RXCIE); // Enable RXCIE
+0005c0 e9e0      	LDI  R30,LOW(144)
+0005c1 b9ea      	OUT  0xA,R30
+                 ; 0000 009E 
+                 ; 0000 009F     UCSRC = (1 << URSEL) | (1 << USBS) | (1 << UCSZ1) | (1 << UCSZ0);
+0005c2 e8ee      	LDI  R30,LOW(142)
+0005c3 bde0      	OUT  0x20,R30
+                 ; 0000 00A0 }
+0005c4 940c 0a39 	JMP  _0x2120003
+                 ; .FEND
+                 ;
+                 ;// USART_Receive
+                 ;unsigned char USART_Receive(void)
+                 ; 0000 00A4 {
+                 _USART_Receive:
+                 ; .FSTART _USART_Receive
+                 ; 0000 00A5     while (!(UCSRA & (1 << RXC)));
+                 _0x3:
+0005c6 9b5f      	SBIS 0xB,7
+0005c7 cffe      	RJMP _0x3
+                 ; 0000 00A6     return UDR;
+0005c8 b1ec      	IN   R30,0xC
+0005c9 9508      	RET
+                 ; 0000 00A7 }
+                 ; .FEND
+                 ;
+                 ;char current_pass[] = "current pass:";
+                 
+                 	.DSEG
+                 ;char message[] = "asadi 40117503 | soleimani 40124603";
+                 ;
+                 ;// Giving LCD commands
+                 ;void LCD_command(unsigned char command)
+                 ; 0000 00AE {
+                 
+                 	.CSEG
+                 _LCD_command:
+                 ; .FSTART _LCD_command
+                 ; 0000 00AF     PORTC = command;    // Send command to data pins
+0005ca 93aa      	ST   -Y,R26
+                 ;	command -> Y+0
+0005cb 81e8      	LD   R30,Y
+0005cc bbe5      	OUT  0x15,R30
+                 ; 0000 00B0     PORTB &= ~(1 << 0); // RS = 0 for command
+0005cd 98c0      	CBI  0x18,0
+                 ; 0000 00B1     PORTB |= (1 << 1);  // EN = 1 for enable
+0005ce 940e 0aa1 	CALL SUBOPT_0x0
+                 ; 0000 00B2     delay_ms(2);
+                 ; 0000 00B3     PORTB &= ~(1 << 1); // EN = 0 for disable
+                 ; 0000 00B4     delay_ms(2);
+                 ; 0000 00B5 }
+0005d0 940c 06f2 	JMP  _0x2120007
+                 ; .FEND
+                 ;
+                 ;// Sending data to LCD
+                 ;void LCD_data(unsigned char data)
+                 ; 0000 00B9 {
+                 _LCD_data:
+                 ; .FSTART _LCD_data
+                 ; 0000 00BA     PORTC = data;      // Send data to data pins
+0005d2 93aa      	ST   -Y,R26
+                 ;	data -> Y+0
+0005d3 81e8      	LD   R30,Y
+0005d4 bbe5      	OUT  0x15,R30
+                 ; 0000 00BB     PORTB |= (1 << 0); // RS = 1 for data
+0005d5 9ac0      	SBI  0x18,0
+                 ; 0000 00BC     PORTB |= (1 << 1); // EN = 1 for enable
+0005d6 940e 0aa1 	CALL SUBOPT_0x0
+                 ; 0000 00BD     delay_ms(2);
+                 ; 0000 00BE     PORTB &= ~(1 << 1); // EN = 0 for disable
+                 ; 0000 00BF     delay_ms(2);
+                 ; 0000 00C0 }
+0005d8 940c 06f2 	JMP  _0x2120007
+                 ; .FEND
+                 ;
+                 ;// Initialization of lcd
+                 ;void LCD_init()
+                 ; 0000 00C4 {
+                 _LCD_init:
+                 ; .FSTART _LCD_init
+                 ; 0000 00C5     LCD_command(0x38); // 2 lines, 5x7 matrix
+0005da e3a8      	LDI  R26,LOW(56)
+0005db 940e 0aab 	CALL SUBOPT_0x1
+                 ; 0000 00C6     delay_ms(2);
+                 ; 0000 00C7     LCD_command(0x0C); // Display on, cursor off
+0005dd e0ac      	LDI  R26,LOW(12)
+0005de 940e 0aab 	CALL SUBOPT_0x1
+                 ; 0000 00C8     delay_ms(2);
+                 ; 0000 00C9     LCD_command(0x01); // Clear display
+0005e0 e0a1      	LDI  R26,LOW(1)
+0005e1 940e 0aab 	CALL SUBOPT_0x1
+                 ; 0000 00CA     delay_ms(2);
+                 ; 0000 00CB     LCD_command(0x06); // Increment cursor
+0005e3 e0a6      	LDI  R26,LOW(6)
+0005e4 c001      	RJMP _0x2120008
+                 ; 0000 00CC     delay_ms(2);
+                 ; 0000 00CD }
+                 ; .FEND
+                 ;
+                 ;// Clear LCD
+                 ;void LCD_clear()
+                 ; 0000 00D1 {
+                 _LCD_clear:
+                 ; .FSTART _LCD_clear
+                 ; 0000 00D2     LCD_command(0x01);
+0005e5 e0a1      	LDI  R26,LOW(1)
+                 _0x2120008:
+0005e6 dfe3      	RCALL _LCD_command
+                 ; 0000 00D3     delay_ms(2);
+0005e7 e0a2      	LDI  R26,LOW(2)
+0005e8 e0b0      	LDI  R27,0
+0005e9 940e 0b18 	CALL _delay_ms
+                 ; 0000 00D4 }
+0005eb 9508      	RET
+                 ; .FEND
+                 ;void LCD_data_string(char *data)
+                 ; 0000 00D6 {
+                 _LCD_data_string:
+                 ; .FSTART _LCD_data_string
+                 ; 0000 00D7     int i = 0;
+                 ; 0000 00D8     while (data[i] != '\0')
+0005ec 93ba      	ST   -Y,R27
+0005ed 93aa      	ST   -Y,R26
+0005ee 931a      	ST   -Y,R17
+0005ef 930a      	ST   -Y,R16
+                 ;	*data -> Y+2
+                 ;	i -> R16,R17
+                +
+0005f0 e000     +LDI R16 , LOW ( 0 )
+0005f1 e010     +LDI R17 , HIGH ( 0 )
+                 	__GETWRN 16,17,0
+                 _0x8:
+0005f2 01f8      	MOVW R30,R16
+0005f3 81aa      	LDD  R26,Y+2
+0005f4 81bb      	LDD  R27,Y+2+1
+0005f5 0fae      	ADD  R26,R30
+0005f6 1fbf      	ADC  R27,R31
+0005f7 91ec      	LD   R30,X
+0005f8 30e0      	CPI  R30,0
+0005f9 f051      	BREQ _0xA
+                 ; 0000 00D9     {
+                 ; 0000 00DA         LCD_data(data[i]);
+0005fa 01f8      	MOVW R30,R16
+0005fb 81aa      	LDD  R26,Y+2
+0005fc 81bb      	LDD  R27,Y+2+1
+0005fd 0fae      	ADD  R26,R30
+0005fe 1fbf      	ADC  R27,R31
+0005ff 91ac      	LD   R26,X
+000600 dfd1      	RCALL _LCD_data
+                 ; 0000 00DB         i++;
+                +
+000601 5f0f     +SUBI R16 , LOW ( - 1 )
+000602 4f1f     +SBCI R17 , HIGH ( - 1 )
+                 	__ADDWRN 16,17,1
+                 ; 0000 00DC     }
+000603 cfee      	RJMP _0x8
+                 _0xA:
+                 ; 0000 00DD }
+000604 8119      	LDD  R17,Y+1
+000605 8108      	LDD  R16,Y+0
+000606 940c 0a9f 	JMP  _0x2120001
+                 ; .FEND
+                 ;
+                 ;char recieved_from_usart[5] = {0};
+                 ;int i = 0;
+                 ;
+                 ;// Handling incoming usart messages
+                 ;interrupt [USART_RXC] void usart_rx_isr(void)
+                 ; 0000 00E4 {
+                 _usart_rx_isr:
+                 ; .FSTART _usart_rx_isr
+000608 920a      	ST   -Y,R0
+000609 921a      	ST   -Y,R1
+00060a 92fa      	ST   -Y,R15
+00060b 936a      	ST   -Y,R22
+00060c 937a      	ST   -Y,R23
+00060d 938a      	ST   -Y,R24
+00060e 939a      	ST   -Y,R25
+00060f 93aa      	ST   -Y,R26
+000610 93ba      	ST   -Y,R27
+000611 93ea      	ST   -Y,R30
+000612 93fa      	ST   -Y,R31
+000613 b7ef      	IN   R30,SREG
+000614 93ea      	ST   -Y,R30
+                 ; 0000 00E5     char x = USART_Receive();
+                 ; 0000 00E6     recieved_from_usart[i] = x;
+000615 931a      	ST   -Y,R17
+                 ;	x -> R17
+000616 dfaf      	RCALL _USART_Receive
+000617 2f1e      	MOV  R17,R30
+000618 01f3      	MOVW R30,R6
+000619 55e1      	SUBI R30,LOW(-_recieved_from_usart)
+00061a 4ffd      	SBCI R31,HIGH(-_recieved_from_usart)
+00061b 8310      	ST   Z,R17
+                 ; 0000 00E7     delay_ms(15);
+00061c e0af      	LDI  R26,LOW(15)
+00061d e0b0      	LDI  R27,0
+00061e 940e 0b18 	CALL _delay_ms
+                 ; 0000 00E8 
+                 ; 0000 00E9     i++;
+000620 01f3      	MOVW R30,R6
+000621 9631      	ADIW R30,1
+000622 013f      	MOVW R6,R30
+                 ; 0000 00EA     if(i == 4) {
+000623 e0e4      	LDI  R30,LOW(4)
+000624 e0f0      	LDI  R31,HIGH(4)
+000625 15e6      	CP   R30,R6
+000626 05f7      	CPC  R31,R7
+000627 f4b1      	BRNE _0xB
+                 ; 0000 00EB         current_state = PASS_STATE;
+000628 e0e1      	LDI  R30,LOW(1)
+000629 2e5e      	MOV  R5,R30
+                 ; 0000 00EC         LCD_clear();
+00062a dfba      	RCALL _LCD_clear
+                 ; 0000 00ED         i = 0;
+00062b 2466      	CLR  R6
+00062c 2477      	CLR  R7
+                 ; 0000 00EE         LCD_data_string(current_pass);
+00062d e7ad      	LDI  R26,LOW(_current_pass)
+00062e e0b2      	LDI  R27,HIGH(_current_pass)
+00062f dfbc      	RCALL _LCD_data_string
+                 ; 0000 00EF         LCD_command(0xC0);
+000630 eca0      	LDI  R26,LOW(192)
+000631 df98      	RCALL _LCD_command
+                 ; 0000 00F0         LCD_data_string(recieved_from_usart);
+000632 eaaf      	LDI  R26,LOW(_recieved_from_usart)
+000633 e0b2      	LDI  R27,HIGH(_recieved_from_usart)
+000634 dfb7      	RCALL _LCD_data_string
+                 ; 0000 00F1         delay_ms(1000);
+000635 eea8      	LDI  R26,LOW(1000)
+000636 e0b3      	LDI  R27,HIGH(1000)
+000637 940e 0b18 	CALL _delay_ms
+                 ; 0000 00F2         LCD_clear();
+000639 dfab      	RCALL _LCD_clear
+                 ; 0000 00F3         LCD_data_string(message);
+00063a e8ab      	LDI  R26,LOW(_message)
+00063b e0b2      	LDI  R27,HIGH(_message)
+00063c dfaf      	RCALL _LCD_data_string
+                 ; 0000 00F4         current_state = MAIN_STATE;
+00063d 2455      	CLR  R5
+                 ; 0000 00F5 
+                 ; 0000 00F6 
+                 ; 0000 00F7      }
+                 ; 0000 00F8 }
+                 _0xB:
+00063e 9119      	LD   R17,Y+
+00063f 91e9      	LD   R30,Y+
+000640 bfef      	OUT  SREG,R30
+000641 91f9      	LD   R31,Y+
+000642 91e9      	LD   R30,Y+
+000643 91b9      	LD   R27,Y+
+000644 91a9      	LD   R26,Y+
+000645 9199      	LD   R25,Y+
+000646 9189      	LD   R24,Y+
+000647 9179      	LD   R23,Y+
+000648 9169      	LD   R22,Y+
+000649 90f9      	LD   R15,Y+
+00064a 9019      	LD   R1,Y+
+00064b 9009      	LD   R0,Y+
+00064c 9518      	RETI
+                 ; .FEND
+                 ;
+                 ;void main(void) {
+                 ; 0000 00FA void main(void) {
+                 _main:
+                 ; .FSTART _main
+                 ; 0000 00FB     g_lcd_init();
+00064d df3b      	RCALL _g_lcd_init
+                 ; 0000 00FC     DDRC = 0xFF;
+00064e efef      	LDI  R30,LOW(255)
+00064f bbe4      	OUT  0x14,R30
+                 ; 0000 00FD     DDRB = 0xFF;
+000650 bbe7      	OUT  0x17,R30
+                 ; 0000 00FE     USART_Init(MYUBRR);
+000651 e0a5      	LDI  R26,LOW(5)
+000652 e0b0      	LDI  R27,0
+000653 df65      	RCALL _USART_Init
+                 ; 0000 00FF 
+                 ; 0000 0100     LCD_init();
+000654 df85      	RCALL _LCD_init
+                 ; 0000 0101     LCD_data_string(message);
+000655 e8ab      	LDI  R26,LOW(_message)
+000656 e0b2      	LDI  R27,HIGH(_message)
+000657 df94      	RCALL _LCD_data_string
+                 ; 0000 0102     #asm("sei")
+000658 9478      	sei
+                 ; 0000 0103 
+                 ; 0000 0104     while (1){
+                 _0xC:
+                 ; 0000 0105 
+                 ; 0000 0106         if(current_state == MAIN_STATE){
+000659 2055      	TST  R5
+00065a f4d1      	BRNE _0xF
+                 ; 0000 0107             LCD_command(0x18);
+00065b e1a8      	LDI  R26,LOW(24)
+00065c df6d      	RCALL _LCD_command
+                 ; 0000 0108             delay_ms(8);
+00065d e0a8      	LDI  R26,LOW(8)
+00065e e0b0      	LDI  R27,0
+00065f 940e 0b18 	CALL _delay_ms
+                 ; 0000 0109             glcd_putimagef(0, 0, test,GLCD_PUTCOPY);
+000661 e0e0      	LDI  R30,LOW(0)
+000662 93ea      	ST   -Y,R30
+000663 93ea      	ST   -Y,R30
+000664 e5e4      	LDI  R30,LOW(_test*2)
+000665 e0f0      	LDI  R31,HIGH(_test*2)
+000666 93fa      	ST   -Y,R31
+000667 93ea      	ST   -Y,R30
+000668 e0a0      	LDI  R26,LOW(0)
+000669 940e 09f6 	CALL _glcd_putimagef
+                 ; 0000 010A             glcd_putimagef(0, 0, test2,GLCD_PUTCOPY);
+00066b e0e0      	LDI  R30,LOW(0)
+00066c 93ea      	ST   -Y,R30
+00066d 93ea      	ST   -Y,R30
+00066e e5e8      	LDI  R30,LOW(_test2*2)
+00066f e0f4      	LDI  R31,HIGH(_test2*2)
+000670 93fa      	ST   -Y,R31
+000671 93ea      	ST   -Y,R30
+000672 e0a0      	LDI  R26,LOW(0)
+000673 940e 09f6 	CALL _glcd_putimagef
+                 ; 0000 010B 
+                 ; 0000 010C 
+                 ; 0000 010D 
+                 ; 0000 010E 
+                 ; 0000 010F         }
+                 ; 0000 0110 
+                 ; 0000 0111     }
+                 _0xF:
+000675 cfe3      	RJMP _0xC
+                 ; 0000 0112 }
+                 _0x10:
+000676 cfff      	RJMP _0x10
+                 ; .FEND
+                 ;/****************************************************************************
+                 ;Image data created by the LCD Vision V1.05 font & image editor/converter
+                 ;(C) Copyright 2011-2013 Pavel Haiduc, HP InfoTech s.r.l.
+                 ;http://www.hpinfotech.com
+                 ;
+                 ;Graphic LCD controller: KS0108 128x64 /CS1,/CS2
+                 ;Image width: 128 pixels
+                 ;Image height: 64 pixels
+                 ;Color depth: 1 bits/pixel
+                 ;Imported image file name: test.png
+                 ;
+                 ;Exported monochrome image data size:
+                 ;1028 bytes for displays organized as horizontal rows of bytes
+                 ;1028 bytes for displays organized as rows of vertical bytes.
+                 ;****************************************************************************/
+                 ;
+                 ;flash unsigned char test[]=
+                 ;{
+                 ;/* Image width: 128 pixels */
+                 ;0x80, 0x00,
+                 ;/* Image height: 64 pixels */
+                 ;0x40, 0x00,
+                 ;#ifndef _GLCD_DATA_BYTEY_
+                 ;/* Image data for monochrome displays organized
+                 ;   as horizontal rows of bytes */
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0xFC, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0xFE, 0xFF, 0x0F, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x30, 0x00,
+                 ;0x00, 0x3F, 0x18, 0xFF, 0x01, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xAA, 0xFF,
+                 ;0xFF, 0x7F, 0x00, 0xFC, 0x0B, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFC, 0xFF,
+                 ;0xFF, 0x5F, 0x80, 0xF9, 0x03, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x7F, 0x08,
+                 ;0x80, 0xFF, 0x01, 0xF6, 0x08, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0x07, 0x00,
+                 ;0x00, 0xE0, 0x0F, 0x0C, 0x02, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xFC, 0x02, 0x00,
+                 ;0x00, 0x80, 0x3F, 0xA0, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x40, 0x3E, 0x00, 0x00,
+                 ;0x00, 0x00, 0x7E, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x80, 0x1F, 0x00, 0x00,
+                 ;0x00, 0x00, 0xFC, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x80, 0x07, 0x00, 0x00,
+                 ;0x00, 0x00, 0xE0, 0x01, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xE0, 0x00, 0xC0, 0x07, 0x00, 0x00,
+                 ;0x00, 0x00, 0xC0, 0x03, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xEC, 0x00, 0xE0, 0x03, 0x00, 0x00,
+                 ;0x80, 0x00, 0xC0, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xFE, 0x03, 0xF0, 0x05, 0x08, 0x00,
+                 ;0x80, 0x07, 0x80, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xFE, 0x0B, 0xF0, 0x01, 0x1E, 0x00,
+                 ;0x80, 0x0F, 0x80, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xFE, 0x57, 0xF1, 0x01, 0x5E, 0x00,
+                 ;0x80, 0x0F, 0x80, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x80, 0xFF, 0xC7, 0xF1, 0x01, 0x3E, 0x04,
+                 ;0x80, 0x0F, 0x80, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x80, 0xFF, 0xFF, 0xF0, 0x01, 0x3E, 0x00,
+                 ;0x80, 0x07, 0xC0, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0xA0, 0xFF, 0x7F, 0xC0, 0x79, 0x00, 0x38,
+                 ;0x03, 0xF0, 0xE0, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xFF, 0x7F, 0xC1, 0x73, 0x00, 0xF8,
+                 ;0x03, 0xD8, 0xE2, 0x03, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xFC, 0xFF, 0xC5, 0x0F, 0x00, 0x00,
+                 ;0x00, 0x00, 0xF0, 0x01, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xF0, 0xFF, 0x93, 0x0F, 0x00, 0x00,
+                 ;0x00, 0x00, 0xF8, 0x01, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xE0, 0xFF, 0x8F, 0x1F, 0x00, 0x00,
+                 ;0x00, 0x00, 0xFE, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0xFF, 0x7F, 0xF8, 0x01, 0x00,
+                 ;0x00, 0xC0, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0xF8, 0xFF, 0xFD, 0x03, 0x00,
+                 ;0x00, 0xC0, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0xF2, 0xFF, 0xC7, 0x7F, 0x00,
+                 ;0xC0, 0xFF, 0x07, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x08, 0xFF, 0xFF, 0xFF, 0x0F,
+                 ;0xFC, 0xFF, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x40, 0xF9, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0x9F, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x85, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0x3F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0xFF, 0xFF,
+                 ;0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0x07, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0x07, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0x1F, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0x3F, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xE0, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0x7F, 0x01, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xC0, 0xFF, 0xFF,
+                 ;0xFF, 0xEF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xC0, 0xFF, 0xFF,
+                 ;0xFF, 0xEF, 0xFF, 0x01, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xC0, 0xFF, 0xFF,
+                 ;0xFF, 0x9F, 0xFF, 0x03, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0xFF, 0x03,
+                 ;0xFF, 0x9F, 0xFF, 0x0B, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xE0, 0xFF, 0x00,
+                 ;0xFC, 0x8F, 0xFF, 0x0B, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xE0, 0xFF, 0x01,
+                 ;0xF8, 0x1F, 0xFF, 0x0B, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xE0, 0xFF, 0x00,
+                 ;0xF8, 0x1F, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xE0, 0xFF, 0x00,
+                 ;0xF8, 0x1F, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xE8, 0xFF, 0x00,
+                 ;0xF8, 0x3F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xE0, 0xFF, 0x00,
+                 ;0xF8, 0x3F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x21, 0xF4, 0x7F, 0x00,
+                 ;0xF8, 0xBF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xC0, 0x00, 0x18, 0xF8, 0x7F, 0x00,
+                 ;0xF0, 0xFF, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x80, 0x1F, 0xFE, 0xFF, 0xFF, 0x03,
+                 ;0xFE, 0xFF, 0x3F, 0x3E, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xFE, 0x01, 0x00, 0x00,
+                 ;0x00, 0x80, 0x3F, 0x0E, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;#else
+                 ;/* Image data for monochrome displays organized
+                 ;   as rows of vertical bytes */
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x80, 0x80, 0x80, 0xC0,
+                 ;0xC0, 0xD0, 0xE0, 0x70, 0x68, 0x78, 0x60, 0x30,
+                 ;0x30, 0x30, 0x30, 0x70, 0x30, 0x30, 0x30, 0x30,
+                 ;0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x70,
+                 ;0x78, 0x7C, 0x7E, 0x7E, 0x7E, 0xDE, 0xF6, 0xC6,
+                 ;0xC7, 0x86, 0x86, 0x8E, 0x0E, 0x06, 0x06, 0x26,
+                 ;0x2C, 0x4C, 0xDC, 0xBC, 0x78, 0x78, 0x78, 0x78,
+                 ;0x38, 0xB0, 0x00, 0x50, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0xC0, 0xE0, 0xE0, 0xC0, 0xF0, 0xF0, 0xF0,
+                 ;0xC0, 0xC0, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xC0, 0xE0, 0xF2, 0xFC,
+                 ;0xFC, 0x3E, 0x5F, 0x07, 0x07, 0x03, 0x01, 0x01,
+                 ;0x00, 0x81, 0x80, 0xC0, 0x80, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xE0,
+                 ;0xC0, 0xC0, 0xC0, 0x80, 0x00, 0x00, 0x00, 0x01,
+                 ;0x01, 0x03, 0x07, 0x07, 0x07, 0x0F, 0x3E, 0xFC,
+                 ;0xF8, 0xF0, 0xE0, 0x00, 0x00, 0x01, 0x00, 0x01,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x0E,
+                 ;0x1E, 0x1F, 0x3F, 0x3F, 0x7F, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0xFF, 0xFC, 0xFD, 0xFC, 0xFF, 0xE6,
+                 ;0xF3, 0xC0, 0xA0, 0x80, 0x47, 0x07, 0x3F, 0xFF,
+                 ;0xFF, 0xF0, 0xE0, 0xE8, 0x98, 0x18, 0x18, 0x00,
+                 ;0x00, 0x07, 0x07, 0x07, 0x07, 0x06, 0x01, 0x00,
+                 ;0x00, 0x00, 0x02, 0x18, 0x18, 0x18, 0x10, 0x10,
+                 ;0x18, 0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x07,
+                 ;0x07, 0x07, 0x07, 0x13, 0x18, 0x08, 0x18, 0x18,
+                 ;0x00, 0x90, 0x80, 0xC0, 0xE0, 0xF8, 0xFC, 0xFF,
+                 ;0x7F, 0x1F, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x01, 0x05, 0x01, 0x0B, 0x07, 0x07, 0x17, 0x07,
+                 ;0x3F, 0x0F, 0x2F, 0x1F, 0x1F, 0x1F, 0x1F, 0x3E,
+                 ;0x3E, 0x3C, 0x3E, 0x3B, 0x7B, 0x7B, 0x7F, 0x7F,
+                 ;0xFF, 0xFE, 0xFC, 0xFC, 0xFC, 0xFC, 0xFC, 0xF8,
+                 ;0xF8, 0xF8, 0xF8, 0xF8, 0xF0, 0xF0, 0xF0, 0xF0,
+                 ;0xF0, 0xF0, 0xF8, 0xF8, 0xF8, 0xF8, 0xFC, 0xFC,
+                 ;0xFC, 0xFC, 0xFC, 0xFC, 0xFC, 0xEC, 0xCF, 0x9F,
+                 ;0x9F, 0x07, 0x87, 0x03, 0x01, 0x01, 0x01, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0xF0, 0xFF,
+                 ;0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0xFF, 0xFF, 0x9F, 0x7F, 0x7F, 0xFF,
+                 ;0xFF, 0xFF, 0xFF, 0xFC, 0xFC, 0xF8, 0xF0, 0xE0,
+                 ;0xD0, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x80, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00,
+                 ;0x00, 0x00, 0x80, 0x20, 0x81, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x7F,
+                 ;0x05, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x01, 0x01, 0x03, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0xFF, 0xFF, 0xFD, 0xE0, 0x00, 0x83,
+                 ;0x0F, 0x0F, 0x0F, 0x0F, 0x0F, 0x0F, 0x0F, 0x0F,
+                 ;0x07, 0x17, 0x00, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x03,
+                 ;0x02, 0x02, 0x02, 0x02, 0x02, 0x00, 0x00, 0x00,
+                 ;0x00, 0x06, 0x06, 0x07, 0x07, 0x06, 0x06, 0x06,
+                 ;0x06, 0x02, 0x02, 0x03, 0x03, 0x03, 0x03, 0x03,
+                 ;0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x02,
+                 ;0x02, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x02, 0x02, 0x02, 0x03, 0x03, 0x03, 0x03,
+                 ;0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x07,
+                 ;0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x00, 0x00,
+                 ;0x00, 0x06, 0x06, 0x06, 0x02, 0x03, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;#endif
+                 ;};
+                 ;
+                 ;/****************************************************************************
+                 ;Image data created by the LCD Vision V1.05 font & image editor/converter
+                 ;(C) Copyright 2011-2013 Pavel Haiduc, HP InfoTech s.r.l.
+                 ;http://www.hpinfotech.com
+                 ;
+                 ;Graphic LCD controller: KS0108 128x64 /CS1,/CS2
+                 ;Image width: 128 pixels
+                 ;Image height: 64 pixels
+                 ;Color depth: 1 bits/pixel
+                 ;Imported image file name: test2.png
+                 ;
+                 ;Exported monochrome image data size:
+                 ;1028 bytes for displays organized as horizontal rows of bytes
+                 ;1028 bytes for displays organized as rows of vertical bytes.
+                 ;****************************************************************************/
+                 ;
+                 ;flash unsigned char test2[]=
+                 ;{
+                 ;/* Image width: 128 pixels */
+                 ;0x80, 0x00,
+                 ;/* Image height: 64 pixels */
+                 ;0x40, 0x00,
+                 ;#ifndef _GLCD_DATA_BYTEY_
+                 ;/* Image data for monochrome displays organized
+                 ;   as horizontal rows of bytes */
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0xFC, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0xFE, 0xFF, 0x0F, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x30, 0x00,
+                 ;0x00, 0x3F, 0x18, 0xFF, 0x01, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xAA, 0xFF,
+                 ;0xFF, 0x7F, 0x00, 0xFC, 0x0B, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFC, 0xFF,
+                 ;0xFF, 0x5F, 0x80, 0xF9, 0x03, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x7F, 0x08,
+                 ;0x80, 0xFF, 0x01, 0xF6, 0x08, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0x07, 0x00,
+                 ;0x00, 0xE0, 0x0F, 0x0C, 0x02, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xFC, 0x02, 0x00,
+                 ;0x00, 0x80, 0x3F, 0xA0, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x40, 0x3E, 0x00, 0x00,
+                 ;0x00, 0x00, 0x7E, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x80, 0x1F, 0x00, 0x00,
+                 ;0x00, 0x00, 0xFC, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x80, 0x07, 0x00, 0x00,
+                 ;0x00, 0x00, 0xE0, 0x01, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xC0, 0x07, 0x00, 0x00,
+                 ;0x00, 0x00, 0xC0, 0x03, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xE0, 0x03, 0x00, 0x00,
+                 ;0x80, 0x00, 0xC0, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xF0, 0x05, 0x08, 0x00,
+                 ;0x80, 0x07, 0x80, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xF0, 0x01, 0x1E, 0x00,
+                 ;0x80, 0x0F, 0x80, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xF0, 0x01, 0x5E, 0x00,
+                 ;0x80, 0x0F, 0x80, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xF0, 0x01, 0x3E, 0x04,
+                 ;0x80, 0x0F, 0x80, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xF2, 0x01, 0x3E, 0x00,
+                 ;0x80, 0x07, 0xC0, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xC0, 0x79, 0x00, 0x38,
+                 ;0x03, 0xF0, 0xE0, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xC0, 0x73, 0x00, 0xF8,
+                 ;0x03, 0xD8, 0xE2, 0x03, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xC0, 0x0F, 0x00, 0x00,
+                 ;0x00, 0x00, 0xF0, 0x01, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x80, 0x0F, 0x00, 0x00,
+                 ;0x00, 0x00, 0xF8, 0x01, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x80, 0x1F, 0x00, 0x00,
+                 ;0x00, 0x00, 0xFE, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xF8, 0x01, 0x00,
+                 ;0x00, 0xC0, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0x03, 0x00,
+                 ;0x00, 0xC0, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x7F, 0x00,
+                 ;0xC0, 0xFF, 0x07, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0x0F,
+                 ;0xFC, 0xFF, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF,
+                 ;0xFF, 0x9F, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF,
+                 ;0xFF, 0x3F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x40, 0xFE, 0xFF,
+                 ;0xFF, 0x7F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x14, 0xFE, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xE5, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0x07, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x20, 0xFC, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0x07, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0xC8, 0xFF, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0x1F, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0xE0, 0xFF, 0x87, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0x3F, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0xFC, 0xFF, 0xE9, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0x7F, 0x01, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x80, 0xFF, 0x3F, 0xC0, 0xFF, 0xFF,
+                 ;0xFF, 0xEF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xC0, 0xFF, 0x4F, 0xC0, 0xFF, 0xFF,
+                 ;0xFF, 0xEF, 0xFF, 0x01, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xF0, 0xFF, 0x17, 0xC0, 0xFF, 0xFF,
+                 ;0xFF, 0x9F, 0xFF, 0x03, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xFC, 0xFF, 0x05, 0xF0, 0xFF, 0x03,
+                 ;0xFF, 0x9F, 0xFF, 0x0B, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x80, 0xFE, 0xFF, 0x01, 0xE0, 0xFF, 0x00,
+                 ;0xFC, 0x8F, 0xFF, 0x0B, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xFE, 0xFF, 0x03, 0xE0, 0xFF, 0x01,
+                 ;0xF8, 0x1F, 0xFF, 0x0B, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xFE, 0x1F, 0x03, 0xE0, 0xFF, 0x00,
+                 ;0xF8, 0x1F, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xF8, 0x5F, 0x01, 0xE0, 0xFF, 0x00,
+                 ;0xF8, 0x1F, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xF8, 0x2F, 0x00, 0xE8, 0xFF, 0x00,
+                 ;0xF8, 0x3F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xF8, 0x0F, 0x00, 0xE0, 0xFF, 0x00,
+                 ;0xF8, 0x3F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0xB0, 0x03, 0x21, 0xF4, 0x7F, 0x00,
+                 ;0xF8, 0xBF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x80, 0x03, 0x18, 0xF8, 0x7F, 0x00,
+                 ;0xF0, 0xFF, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0xFF, 0x03,
+                 ;0xFE, 0xFF, 0x3F, 0x3E, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xFE, 0x01, 0x00, 0x00,
+                 ;0x00, 0x80, 0x3F, 0x0E, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;#else
+                 ;/* Image data for monochrome displays organized
+                 ;   as rows of vertical bytes */
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x80, 0x80, 0x80, 0xC0,
+                 ;0xC0, 0xD0, 0xE0, 0x70, 0x68, 0x78, 0x60, 0x30,
+                 ;0x30, 0x30, 0x30, 0x70, 0x30, 0x30, 0x30, 0x30,
+                 ;0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x70,
+                 ;0x78, 0x7C, 0x7E, 0x7E, 0x7E, 0xDE, 0xF6, 0xC6,
+                 ;0xC7, 0x86, 0x86, 0x8E, 0x0E, 0x06, 0x06, 0x26,
+                 ;0x2C, 0x4C, 0xDC, 0xBC, 0x78, 0x78, 0x78, 0x78,
+                 ;0x38, 0xB0, 0x00, 0x50, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0xC0, 0xE0, 0xF2, 0xFC,
+                 ;0xFC, 0x3E, 0x5F, 0x07, 0x07, 0x03, 0x01, 0x01,
+                 ;0x00, 0x81, 0x80, 0xC0, 0x80, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xE0,
+                 ;0xC0, 0xC0, 0xC0, 0x80, 0x00, 0x00, 0x00, 0x01,
+                 ;0x01, 0x03, 0x07, 0x07, 0x07, 0x0F, 0x3E, 0xFC,
+                 ;0xF8, 0xF0, 0xE0, 0x00, 0x00, 0x01, 0x00, 0x01,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x04, 0x00, 0x00, 0x07, 0x07, 0x3F, 0xFF,
+                 ;0xFF, 0xF0, 0xE0, 0xE8, 0x98, 0x18, 0x18, 0x00,
+                 ;0x00, 0x07, 0x07, 0x07, 0x07, 0x06, 0x01, 0x00,
+                 ;0x00, 0x00, 0x02, 0x18, 0x18, 0x18, 0x10, 0x10,
+                 ;0x18, 0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x07,
+                 ;0x07, 0x07, 0x07, 0x13, 0x18, 0x08, 0x18, 0x18,
+                 ;0x00, 0x90, 0x80, 0xC0, 0xE0, 0xF8, 0xFC, 0xFF,
+                 ;0x7F, 0x1F, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x80, 0x00, 0x80, 0x00, 0x00, 0x00,
+                 ;0x00, 0x80, 0x80, 0x81, 0x83, 0x83, 0xC3, 0x87,
+                 ;0xBF, 0xFE, 0xFC, 0xFC, 0xFC, 0xFC, 0xFC, 0xF8,
+                 ;0xF8, 0xF8, 0xF8, 0xF8, 0xF0, 0xF0, 0xF0, 0xF0,
+                 ;0xF0, 0xF0, 0xF8, 0xF8, 0xF8, 0xF8, 0xFC, 0xFC,
+                 ;0xFC, 0xFC, 0xFC, 0xFC, 0xFC, 0xEC, 0xCF, 0x9F,
+                 ;0x9F, 0x07, 0x87, 0x03, 0x01, 0x01, 0x01, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x80, 0x80, 0xC0, 0xE0,
+                 ;0xE0, 0xE0, 0xF0, 0xF4, 0xF0, 0xFA, 0xFC, 0xFC,
+                 ;0xFD, 0xFC, 0xFF, 0x7E, 0xBE, 0x3F, 0x5F, 0x1F,
+                 ;0x1F, 0x0F, 0x0F, 0x17, 0x07, 0x17, 0xF7, 0xFF,
+                 ;0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0xFF, 0xFF, 0x9F, 0x7F, 0x7F, 0xFF,
+                 ;0xFF, 0xFF, 0xFF, 0xFC, 0xFC, 0xF8, 0xF0, 0xE0,
+                 ;0xD0, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02,
+                 ;0x00, 0x0E, 0x0F, 0x7F, 0xFF, 0xFF, 0x7F, 0xFF,
+                 ;0xFF, 0xFF, 0x7F, 0x7F, 0x1F, 0x27, 0x17, 0x07,
+                 ;0x9F, 0x0C, 0x01, 0x00, 0x00, 0x80, 0x00, 0x00,
+                 ;0x00, 0x00, 0x80, 0x20, 0x81, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x7F,
+                 ;0x05, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x01, 0x01, 0x03, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                 ;0xFF, 0xFF, 0xFF, 0xFF, 0xFD, 0xE0, 0x00, 0x83,
+                 ;0x0F, 0x0F, 0x0F, 0x0F, 0x0F, 0x0F, 0x0F, 0x0F,
+                 ;0x07, 0x17, 0x00, 0x07, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
+                 ;0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x06, 0x06, 0x07, 0x07, 0x06, 0x06, 0x06,
+                 ;0x06, 0x02, 0x02, 0x03, 0x03, 0x03, 0x03, 0x03,
+                 ;0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x02,
+                 ;0x02, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x02, 0x02, 0x02, 0x03, 0x03, 0x03, 0x03,
+                 ;0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x07,
+                 ;0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x00, 0x00,
+                 ;0x00, 0x06, 0x06, 0x06, 0x02, 0x03, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                 ;#endif
+                 ;};
+                 ;
+                 	#ifndef __SLEEP_DEFINED__
+                 	#endif
+                 
+                 	.CSEG
+                 
+                 	.CSEG
+                 
+                 	.DSEG
+                 
+                 	.CSEG
+                 
+                 	.CSEG
+                 _memset:
+                 ; .FSTART _memset
+000677 93ba      	ST   -Y,R27
+000678 93aa      	ST   -Y,R26
+000679 81b9          ldd  r27,y+1
+00067a 81a8          ld   r26,y
+00067b 9610          adiw r26,0
+00067c f031          breq memset1
+00067d 81fc          ldd  r31,y+4
+00067e 81eb          ldd  r30,y+3
+00067f 816a          ldd  r22,y+2
+                 memset0:
+000680 9361          st   z+,r22
+000681 9711          sbiw r26,1
+000682 f7e9          brne memset0
+                 memset1:
+000683 81eb          ldd  r30,y+3
+000684 81fc          ldd  r31,y+4
+000685 9625      	ADIW R28,5
+000686 9508      	RET
+                 ; .FEND
+                 	#ifndef __SLEEP_DEFINED__
+                 	#endif
+                 
+                 	.CSEG
+                 _ks0108_enable_G103:
+                 ; .FSTART _ks0108_enable_G103
+000687 0000      	nop
+000688 9ac2      	SBI  0x18,2
+000689 0000      	nop
+00068a 9508      	RET
+                 ; .FEND
+                 _ks0108_disable_G103:
+                 ; .FSTART _ks0108_disable_G103
+00068b 98c2      	CBI  0x18,2
+00068c 9ac7      	SBI  0x18,7
+00068d 9ac6      	SBI  0x18,6
+00068e 9508      	RET
+                 ; .FEND
+                 _ks0108_rdbus_G103:
+                 ; .FSTART _ks0108_rdbus_G103
+00068f 931a      	ST   -Y,R17
+000690 dff6      	RCALL _ks0108_enable_G103
+000691 b319      	IN   R17,25
+000692 98c2      	CBI  0x18,2
+000693 2fe1      	MOV  R30,R17
+000694 9119      	LD   R17,Y+
+000695 9508      	RET
+                 ; .FEND
+                 _ks0108_busy_G103:
+                 ; .FSTART _ks0108_busy_G103
+000696 93aa      	ST   -Y,R26
+000697 931a      	ST   -Y,R17
+000698 e0e0      	LDI  R30,LOW(0)
+000699 bbea      	OUT  0x1A,R30
+00069a 9ac3      	SBI  0x18,3
+00069b 98c4      	CBI  0x18,4
+00069c 81a9      	LDD  R26,Y+1
+00069d e0e2      	LDI  R30,LOW(2)
+00069e 1bea      	SUB  R30,R26
+00069f 2f1e      	MOV  R17,R30
+0006a0 ff10      	SBRS R17,0
+0006a1 c002      	RJMP _0x2060003
+0006a2 9ac7      	SBI  0x18,7
+0006a3 c001      	RJMP _0x2060004
+                 _0x2060003:
+0006a4 98c7      	CBI  0x18,7
+                 _0x2060004:
+0006a5 ff11      	SBRS R17,1
+0006a6 c002      	RJMP _0x2060005
+0006a7 9ac6      	SBI  0x18,6
+0006a8 c001      	RJMP _0x2060006
+                 _0x2060005:
+0006a9 98c6      	CBI  0x18,6
+                 _0x2060006:
+                 _0x2060007:
+0006aa dfe4      	RCALL _ks0108_rdbus_G103
+0006ab 78e0      	ANDI R30,LOW(0x80)
+0006ac f7e9      	BRNE _0x2060007
+0006ad 8118      	LDD  R17,Y+0
+0006ae c38a      	RJMP _0x2120003
+                 ; .FEND
+                 _ks0108_wrcmd_G103:
+                 ; .FSTART _ks0108_wrcmd_G103
+0006af 93aa      	ST   -Y,R26
+0006b0 81a9      	LDD  R26,Y+1
+0006b1 dfe4      	RCALL _ks0108_busy_G103
+0006b2 940e 0ab1 	CALL SUBOPT_0x2
+0006b4 c384      	RJMP _0x2120003
+                 ; .FEND
+                 _ks0108_setloc_G103:
+                 ; .FSTART _ks0108_setloc_G103
+                +
+0006b5 91e0 02b9+LDS R30 , _ks0108_coord_G103 + ( 1 )
+                 	__GETB1MN _ks0108_coord_G103,1
+0006b7 93ea      	ST   -Y,R30
+0006b8 91e0 02b8 	LDS  R30,_ks0108_coord_G103
+0006ba 73ef      	ANDI R30,LOW(0x3F)
+0006bb 64e0      	ORI  R30,0x40
+0006bc 2fae      	MOV  R26,R30
+0006bd dff1      	RCALL _ks0108_wrcmd_G103
+                +
+0006be 91e0 02b9+LDS R30 , _ks0108_coord_G103 + ( 1 )
+                 	__GETB1MN _ks0108_coord_G103,1
+0006c0 93ea      	ST   -Y,R30
+                +
+0006c1 91e0 02ba+LDS R30 , _ks0108_coord_G103 + ( 2 )
+                 	__GETB1MN _ks0108_coord_G103,2
+0006c3 6be8      	ORI  R30,LOW(0xB8)
+0006c4 2fae      	MOV  R26,R30
+0006c5 dfe9      	RCALL _ks0108_wrcmd_G103
+0006c6 9508      	RET
+                 ; .FEND
+                 _ks0108_gotoxp_G103:
+                 ; .FSTART _ks0108_gotoxp_G103
+0006c7 93aa      	ST   -Y,R26
+0006c8 81e9      	LDD  R30,Y+1
+0006c9 93e0 02b8 	STS  _ks0108_coord_G103,R30
+0006cb 95e2      	SWAP R30
+0006cc 70ef      	ANDI R30,0xF
+0006cd 95e6      	LSR  R30
+0006ce 95e6      	LSR  R30
+                +
+0006cf 93e0 02b9+STS _ks0108_coord_G103 + ( 1 ) , R30
+                 	__PUTB1MN _ks0108_coord_G103,1
+0006d1 81e8      	LD   R30,Y
+                +
+0006d2 93e0 02ba+STS _ks0108_coord_G103 + ( 2 ) , R30
+                 	__PUTB1MN _ks0108_coord_G103,2
+0006d4 dfe0      	RCALL _ks0108_setloc_G103
+0006d5 c363      	RJMP _0x2120003
+                 ; .FEND
+                 _ks0108_nextx_G103:
+                 ; .FSTART _ks0108_nextx_G103
+0006d6 91a0 02b8 	LDS  R26,_ks0108_coord_G103
+0006d8 5faf      	SUBI R26,-LOW(1)
+0006d9 93a0 02b8 	STS  _ks0108_coord_G103,R26
+0006db 38a0      	CPI  R26,LOW(0x80)
+0006dc f018      	BRLO _0x206000A
+0006dd e0e0      	LDI  R30,LOW(0)
+0006de 93e0 02b8 	STS  _ks0108_coord_G103,R30
+                 _0x206000A:
+0006e0 91e0 02b8 	LDS  R30,_ks0108_coord_G103
+0006e2 73ef      	ANDI R30,LOW(0x3F)
+0006e3 f431      	BRNE _0x206000B
+0006e4 91e0 02b8 	LDS  R30,_ks0108_coord_G103
+0006e6 93ea      	ST   -Y,R30
+                +
+0006e7 91a0 02ba+LDS R26 , _ks0108_coord_G103 + ( 2 )
+                 	__GETB2MN _ks0108_coord_G103,2
+0006e9 dfdd      	RCALL _ks0108_gotoxp_G103
+                 _0x206000B:
+0006ea 9508      	RET
+                 ; .FEND
+                 _ks0108_wrdata_G103:
+                 ; .FSTART _ks0108_wrdata_G103
+0006eb 93aa      	ST   -Y,R26
+                +
+0006ec 91a0 02b9+LDS R26 , _ks0108_coord_G103 + ( 1 )
+                 	__GETB2MN _ks0108_coord_G103,1
+0006ee dfa7      	RCALL _ks0108_busy_G103
+0006ef 9ac4      	SBI  0x18,4
+0006f0 940e 0ab1 	CALL SUBOPT_0x2
+                 _0x2120007:
+0006f2 9621      	ADIW R28,1
+0006f3 9508      	RET
+                 ; .FEND
+                 _ks0108_rddata_G103:
+                 ; .FSTART _ks0108_rddata_G103
+                +
+0006f4 91a0 02b9+LDS R26 , _ks0108_coord_G103 + ( 1 )
+                 	__GETB2MN _ks0108_coord_G103,1
+0006f6 df9f      	RCALL _ks0108_busy_G103
+0006f7 e0e0      	LDI  R30,LOW(0)
+0006f8 bbea      	OUT  0x1A,R30
+0006f9 9ac3      	SBI  0x18,3
+0006fa 9ac4      	SBI  0x18,4
+0006fb df93      	RCALL _ks0108_rdbus_G103
+0006fc 9508      	RET
+                 ; .FEND
+                 _ks0108_rdbyte_G103:
+                 ; .FSTART _ks0108_rdbyte_G103
+0006fd 93aa      	ST   -Y,R26
+0006fe 81e9      	LDD  R30,Y+1
+0006ff 93ea      	ST   -Y,R30
+000700 81e9      	LDD  R30,Y+1
+000701 940e 0aba 	CALL SUBOPT_0x3
+000703 dff0      	RCALL _ks0108_rddata_G103
+000704 dfb0      	RCALL _ks0108_setloc_G103
+000705 dfee      	RCALL _ks0108_rddata_G103
+000706 c332      	RJMP _0x2120003
+                 ; .FEND
+                 _glcd_init:
+                 ; .FSTART _glcd_init
+000707 93ba      	ST   -Y,R27
+000708 93aa      	ST   -Y,R26
+000709 931a      	ST   -Y,R17
+00070a 9aba      	SBI  0x17,2
+00070b 9abb      	SBI  0x17,3
+00070c 9abc      	SBI  0x17,4
+00070d 9abd      	SBI  0x17,5
+00070e 9ac5      	SBI  0x18,5
+00070f 9abf      	SBI  0x17,7
+000710 9abe      	SBI  0x17,6
+000711 df79      	RCALL _ks0108_disable_G103
+000712 98c5      	CBI  0x18,5
+000713 e6a4      	LDI  R26,LOW(100)
+000714 e0b0      	LDI  R27,0
+000715 940e 0b18 	CALL _delay_ms
+000717 9ac5      	SBI  0x18,5
+000718 e010      	LDI  R17,LOW(0)
+                 _0x206000C:
+000719 3012      	CPI  R17,2
+00071a f440      	BRSH _0x206000E
+00071b 931a      	ST   -Y,R17
+00071c e3af      	LDI  R26,LOW(63)
+00071d df91      	RCALL _ks0108_wrcmd_G103
+00071e 931a      	ST   -Y,R17
+00071f 9513      	INC  R17
+000720 eca0      	LDI  R26,LOW(192)
+000721 df8d      	RCALL _ks0108_wrcmd_G103
+000722 cff6      	RJMP _0x206000C
+                 _0x206000E:
+000723 e0e1      	LDI  R30,LOW(1)
+000724 93e0 0260 	STS  _glcd_state,R30
+000726 e0e0      	LDI  R30,LOW(0)
+                +
+000727 93e0 0261+STS _glcd_state + ( 1 ) , R30
+                 	__PUTB1MN _glcd_state,1
+000729 81e9      	LDD  R30,Y+1
+00072a 81fa      	LDD  R31,Y+1+1
+00072b 9730      	SBIW R30,0
+00072c f0a9      	BREQ _0x206000F
+00072d 81a9      	LDD  R26,Y+1
+00072e 81ba      	LDD  R27,Y+1+1
+00072f 940e 0b5a 	CALL __GETW1P
+                +
+000731 93e0 0264+STS _glcd_state + ( 4 ) , R30
+000733 93f0 0265+STS _glcd_state + ( 4 ) + 1 , R31
+                 	__PUTW1MN _glcd_state,4
+000735 9612      	ADIW R26,2
+000736 940e 0b5a 	CALL __GETW1P
+                +
+000738 93e0 0279+STS _glcd_state + ( 25 ) , R30
+00073a 93f0 027a+STS _glcd_state + ( 25 ) + 1 , R31
+                 	__PUTW1MN _glcd_state,25
+00073c 81a9      	LDD  R26,Y+1
+00073d 81ba      	LDD  R27,Y+1+1
+00073e 9614      	ADIW R26,4
+00073f 940e 0b5a 	CALL __GETW1P
+000741 c00a      	RJMP _0x20600AC
+                 _0x206000F:
+000742 e0e0      	LDI  R30,LOW(0)
+000743 e0f0      	LDI  R31,HIGH(0)
+                +
+000744 93e0 0264+STS _glcd_state + ( 4 ) , R30
+000746 93f0 0265+STS _glcd_state + ( 4 ) + 1 , R31
+                 	__PUTW1MN _glcd_state,4
+                +
+000748 93e0 0279+STS _glcd_state + ( 25 ) , R30
+00074a 93f0 027a+STS _glcd_state + ( 25 ) + 1 , R31
+                 	__PUTW1MN _glcd_state,25
+                 _0x20600AC:
+                +
+00074c 93e0 027b+STS _glcd_state + ( 27 ) , R30
+00074e 93f0 027c+STS _glcd_state + ( 27 ) + 1 , R31
+                 	__PUTW1MN _glcd_state,27
+000750 e0e1      	LDI  R30,LOW(1)
+                +
+000751 93e0 0266+STS _glcd_state + ( 6 ) , R30
+                 	__PUTB1MN _glcd_state,6
+                +
+000753 93e0 0267+STS _glcd_state + ( 7 ) , R30
+                 	__PUTB1MN _glcd_state,7
+                +
+000755 93e0 0268+STS _glcd_state + ( 8 ) , R30
+                 	__PUTB1MN _glcd_state,8
+000757 efef      	LDI  R30,LOW(255)
+                +
+000758 93e0 0269+STS _glcd_state + ( 9 ) , R30
+                 	__PUTB1MN _glcd_state,9
+00075a e0e1      	LDI  R30,LOW(1)
+                +
+00075b 93e0 0270+STS _glcd_state + ( 16 ) , R30
+                 	__PUTB1MN _glcd_state,16
+                +
+00075d e7e1     +LDI R30 , LOW ( _glcd_state + ( 17 ) )
+00075e e0f2     +LDI R31 , HIGH ( _glcd_state + ( 17 ) )
+                 	__POINTW1MN _glcd_state,17
+00075f 93fa      	ST   -Y,R31
+000760 93ea      	ST   -Y,R30
+000761 efef      	LDI  R30,LOW(255)
+000762 93ea      	ST   -Y,R30
+000763 e0a8      	LDI  R26,LOW(8)
+000764 e0b0      	LDI  R27,0
+000765 940e 0677 	CALL _memset
+000767 d003      	RCALL _glcd_clear
+000768 e0e1      	LDI  R30,LOW(1)
+000769 8118      	LDD  R17,Y+0
+00076a c315      	RJMP _0x2120002
+                 ; .FEND
+                 _glcd_clear:
+                 ; .FSTART _glcd_clear
+00076b 940e 0b81 	CALL __SAVELOCR4
+00076d e000      	LDI  R16,0
+00076e e030      	LDI  R19,0
+                +
+00076f 91e0 0261+LDS R30 , _glcd_state + ( 1 )
+                 	__GETB1MN _glcd_state,1
+000771 30e0      	CPI  R30,0
+000772 f009      	BREQ _0x2060015
+000773 ef0f      	LDI  R16,LOW(255)
+                 _0x2060015:
+                 _0x2060016:
+000774 3038      	CPI  R19,8
+000775 f478      	BRSH _0x2060018
+000776 e0e0      	LDI  R30,LOW(0)
+000777 93ea      	ST   -Y,R30
+000778 2fa3      	MOV  R26,R19
+000779 5f3f      	SUBI R19,-1
+00077a df4c      	RCALL _ks0108_gotoxp_G103
+00077b e010      	LDI  R17,LOW(0)
+                 _0x2060019:
+00077c 2fa1      	MOV  R26,R17
+00077d 5f1f      	SUBI R17,-1
+00077e 38a0      	CPI  R26,LOW(0x80)
+00077f f420      	BRSH _0x206001B
+000780 2fa0      	MOV  R26,R16
+000781 940e 0ac0 	CALL SUBOPT_0x4
+000783 cff8      	RJMP _0x2060019
+                 _0x206001B:
+000784 cfef      	RJMP _0x2060016
+                 _0x2060018:
+000785 e0e0      	LDI  R30,LOW(0)
+000786 93ea      	ST   -Y,R30
+000787 e0a0      	LDI  R26,LOW(0)
+000788 df3e      	RCALL _ks0108_gotoxp_G103
+000789 e0e0      	LDI  R30,LOW(0)
+00078a 93ea      	ST   -Y,R30
+00078b e0a0      	LDI  R26,LOW(0)
+00078c d297      	RCALL _glcd_moveto
+00078d 940e 0b88 	CALL __LOADLOCR4
+00078f c30f      	RJMP _0x2120001
+                 ; .FEND
+                 _ks0108_wrmasked_G103:
+                 ; .FSTART _ks0108_wrmasked_G103
+000790 93aa      	ST   -Y,R26
+000791 931a      	ST   -Y,R17
+000792 81ed      	LDD  R30,Y+5
+000793 93ea      	ST   -Y,R30
+000794 81ad      	LDD  R26,Y+5
+000795 df67      	RCALL _ks0108_rdbyte_G103
+000796 2f1e      	MOV  R17,R30
+000797 df1d      	RCALL _ks0108_setloc_G103
+000798 81e9      	LDD  R30,Y+1
+000799 30e7      	CPI  R30,LOW(0x7)
+00079a f011      	BREQ _0x206002B
+00079b 30e8      	CPI  R30,LOW(0x8)
+00079c f439      	BRNE _0x206002C
+                 _0x206002B:
+00079d 81eb      	LDD  R30,Y+3
+00079e 93ea      	ST   -Y,R30
+00079f 81aa      	LDD  R26,Y+2
+0007a0 940e 0a3b 	CALL _glcd_mappixcolor1bit
+0007a2 83eb      	STD  Y+3,R30
+0007a3 c008      	RJMP _0x206002D
+                 _0x206002C:
+0007a4 30e3      	CPI  R30,LOW(0x3)
+0007a5 f421      	BRNE _0x206002F
+0007a6 81eb      	LDD  R30,Y+3
+0007a7 95e0      	COM  R30
+0007a8 83eb      	STD  Y+3,R30
+0007a9 c002      	RJMP _0x2060030
+                 _0x206002F:
+0007aa 30e0      	CPI  R30,0
+0007ab f421      	BRNE _0x2060031
+                 _0x2060030:
+                 _0x206002D:
+0007ac 81ea      	LDD  R30,Y+2
+0007ad 95e0      	COM  R30
+0007ae 231e      	AND  R17,R30
+0007af c002      	RJMP _0x2060032
+                 _0x2060031:
+0007b0 30e2      	CPI  R30,LOW(0x2)
+0007b1 f429      	BRNE _0x2060033
+                 _0x2060032:
+0007b2 81ea      	LDD  R30,Y+2
+0007b3 81ab      	LDD  R26,Y+3
+0007b4 23ea      	AND  R30,R26
+0007b5 2b1e      	OR   R17,R30
+0007b6 c00e      	RJMP _0x2060029
+                 _0x2060033:
+0007b7 30e1      	CPI  R30,LOW(0x1)
+0007b8 f429      	BRNE _0x2060034
+0007b9 81ea      	LDD  R30,Y+2
+0007ba 81ab      	LDD  R26,Y+3
+0007bb 23ea      	AND  R30,R26
+0007bc 271e      	EOR  R17,R30
+0007bd c007      	RJMP _0x2060029
+                 _0x2060034:
+0007be 30e4      	CPI  R30,LOW(0x4)
+0007bf f429      	BRNE _0x2060029
+0007c0 81ea      	LDD  R30,Y+2
+0007c1 95e0      	COM  R30
+0007c2 81ab      	LDD  R26,Y+3
+0007c3 2bea      	OR   R30,R26
+0007c4 231e      	AND  R17,R30
+                 _0x2060029:
+0007c5 2fa1      	MOV  R26,R17
+0007c6 940e 0ac0 	CALL SUBOPT_0x4
+0007c8 8118      	LDD  R17,Y+0
+                 _0x2120006:
+0007c9 9626      	ADIW R28,6
+0007ca 9508      	RET
+                 ; .FEND
+                 _glcd_block:
+                 ; .FSTART _glcd_block
+0007cb 93aa      	ST   -Y,R26
+0007cc 9723      	SBIW R28,3
+0007cd 940e 0b7f 	CALL __SAVELOCR6
+0007cf 89a8      	LDD  R26,Y+16
+0007d0 38a0      	CPI  R26,LOW(0x80)
+0007d1 f448      	BRSH _0x2060037
+0007d2 85af      	LDD  R26,Y+15
+0007d3 34a0      	CPI  R26,LOW(0x40)
+0007d4 f430      	BRSH _0x2060037
+0007d5 85ae      	LDD  R26,Y+14
+0007d6 30a0      	CPI  R26,LOW(0x0)
+0007d7 f019      	BREQ _0x2060037
+0007d8 85ad      	LDD  R26,Y+13
+0007d9 30a0      	CPI  R26,LOW(0x0)
+0007da f409      	BRNE _0x2060036
+                 _0x2060037:
+0007db c1c8      	RJMP _0x2120005
+                 _0x2060036:
+0007dc 85ee      	LDD  R30,Y+14
+0007dd 87e8      	STD  Y+8,R30
+0007de 89a8      	LDD  R26,Y+16
+0007df 27bb      	CLR  R27
+0007e0 85ee      	LDD  R30,Y+14
+0007e1 e0f0      	LDI  R31,0
+0007e2 0fae      	ADD  R26,R30
+0007e3 1fbf      	ADC  R27,R31
+0007e4 38a1      	CPI  R26,LOW(0x81)
+0007e5 e0e0      	LDI  R30,HIGH(0x81)
+0007e6 07be      	CPC  R27,R30
+0007e7 f020      	BRLO _0x2060039
+0007e8 89a8      	LDD  R26,Y+16
+0007e9 e8e0      	LDI  R30,LOW(128)
+0007ea 1bea      	SUB  R30,R26
+0007eb 87ee      	STD  Y+14,R30
+                 _0x2060039:
+0007ec 852d      	LDD  R18,Y+13
+0007ed 85af      	LDD  R26,Y+15
+0007ee 27bb      	CLR  R27
+0007ef 85ed      	LDD  R30,Y+13
+0007f0 e0f0      	LDI  R31,0
+0007f1 0fae      	ADD  R26,R30
+0007f2 1fbf      	ADC  R27,R31
+0007f3 34a1      	CPI  R26,LOW(0x41)
+0007f4 e0e0      	LDI  R30,HIGH(0x41)
+0007f5 07be      	CPC  R27,R30
+0007f6 f020      	BRLO _0x206003A
+0007f7 85af      	LDD  R26,Y+15
+0007f8 e4e0      	LDI  R30,LOW(64)
+0007f9 1bea      	SUB  R30,R26
+0007fa 87ed      	STD  Y+13,R30
+                 _0x206003A:
+0007fb 85a9      	LDD  R26,Y+9
+0007fc 30a6      	CPI  R26,LOW(0x6)
+0007fd f009      	BREQ PC+2
+0007fe c05b      	RJMP _0x206003B
+0007ff 85ec      	LDD  R30,Y+12
+000800 30e1      	CPI  R30,LOW(0x1)
+000801 f409      	BRNE _0x206003F
+000802 c1a1      	RJMP _0x2120005
+                 _0x206003F:
+000803 30e3      	CPI  R30,LOW(0x3)
+000804 f439      	BRNE _0x2060042
+                +
+000805 91e0 027b+LDS R30 , _glcd_state + ( 27 )
+000807 91f0 027c+LDS R31 , _glcd_state + ( 27 ) + 1
+                 	__GETW1MN _glcd_state,27
+000809 9730      	SBIW R30,0
+00080a f409      	BRNE _0x2060041
+00080b c198      	RJMP _0x2120005
+                 _0x2060041:
+                 _0x2060042:
+00080c 8508      	LDD  R16,Y+8
+00080d 85ed      	LDD  R30,Y+13
+00080e 95e6      	LSR  R30
+00080f 95e6      	LSR  R30
+000810 95e6      	LSR  R30
+000811 2f3e      	MOV  R19,R30
+000812 2fe2      	MOV  R30,R18
+000813 70e7      	ANDI R30,LOW(0x7)
+000814 f419      	BRNE _0x2060044
+000815 85ad      	LDD  R26,Y+13
+000816 172a      	CP   R18,R26
+000817 f0e9      	BREQ _0x2060043
+                 _0x2060044:
+000818 2fa0      	MOV  R26,R16
+000819 27bb      	CLR  R27
+00081a 2fe3      	MOV  R30,R19
+00081b e0f0      	LDI  R31,0
+00081c 940e 0b32 	CALL __MULW12U
+00081e 85aa      	LDD  R26,Y+10
+00081f 85bb      	LDD  R27,Y+10+1
+000820 940e 0ac4 	CALL SUBOPT_0x5
+000822 9526      	LSR  R18
+000823 9526      	LSR  R18
+000824 9526      	LSR  R18
+000825 2f53      	MOV  R21,R19
+                 _0x2060046:
+000826 935f      	PUSH R21
+000827 5f5f      	SUBI R21,-1
+000828 2fe2      	MOV  R30,R18
+000829 91af      	POP  R26
+00082a 17ea      	CP   R30,R26
+00082b f048      	BRLO _0x2060048
+00082c 2f10      	MOV  R17,R16
+                 _0x2060049:
+00082d 2fe1      	MOV  R30,R17
+00082e 5011      	SUBI R17,1
+00082f 30e0      	CPI  R30,0
+000830 f019      	BREQ _0x206004B
+000831 940e 0ac9 	CALL SUBOPT_0x6
+000833 cff9      	RJMP _0x2060049
+                 _0x206004B:
+000834 cff1      	RJMP _0x2060046
+                 _0x2060048:
+                 _0x2060043:
+000835 85ae      	LDD  R26,Y+14
+000836 170a      	CP   R16,R26
+000837 f111      	BREQ _0x206004C
+000838 85ee      	LDD  R30,Y+14
+000839 85aa      	LDD  R26,Y+10
+00083a 85bb      	LDD  R27,Y+10+1
+00083b e0f0      	LDI  R31,0
+00083c 940e 0ac4 	CALL SUBOPT_0x5
+00083e 85ed      	LDD  R30,Y+13
+00083f 70e7      	ANDI R30,LOW(0x7)
+000840 f009      	BREQ _0x206004D
+000841 5f3f      	SUBI R19,-LOW(1)
+                 _0x206004D:
+000842 e020      	LDI  R18,LOW(0)
+                 _0x206004E:
+000843 932f      	PUSH R18
+000844 5f2f      	SUBI R18,-1
+000845 2fe3      	MOV  R30,R19
+000846 91af      	POP  R26
+000847 17ae      	CP   R26,R30
+000848 f488      	BRSH _0x2060050
+000849 851e      	LDD  R17,Y+14
+                 _0x2060051:
+00084a 931f      	PUSH R17
+00084b 5f1f      	SUBI R17,-1
+00084c 2fe0      	MOV  R30,R16
+00084d 91af      	POP  R26
+00084e 17ae      	CP   R26,R30
+00084f f418      	BRSH _0x2060053
+000850 940e 0ac9 	CALL SUBOPT_0x6
+000852 cff7      	RJMP _0x2060051
+                 _0x2060053:
+000853 85ee      	LDD  R30,Y+14
+000854 81ae      	LDD  R26,Y+6
+000855 81bf      	LDD  R27,Y+6+1
+000856 e0f0      	LDI  R31,0
+000857 940e 0ac4 	CALL SUBOPT_0x5
+000859 cfe9      	RJMP _0x206004E
+                 _0x2060050:
+                 _0x206004C:
+                 _0x206003B:
+00085a 85ef      	LDD  R30,Y+15
+00085b 70e7      	ANDI R30,LOW(0x7)
+00085c 2f3e      	MOV  R19,R30
+                 _0x2060054:
+00085d 85ed      	LDD  R30,Y+13
+00085e 30e0      	CPI  R30,0
+00085f f409      	BRNE PC+2
+000860 c143      	RJMP _0x2060056
+000861 85ea      	LDD  R30,Y+10
+000862 85fb      	LDD  R31,Y+10+1
+000863 83ee      	STD  Y+6,R30
+000864 83ff      	STD  Y+6+1,R31
+000865 e010      	LDI  R17,LOW(0)
+000866 8908      	LDD  R16,Y+16
+000867 3030      	CPI  R19,0
+000868 f009      	BREQ PC+2
+000869 c065      	RJMP _0x2060057
+00086a 85ad      	LDD  R26,Y+13
+00086b 30a8      	CPI  R26,LOW(0x8)
+00086c f408      	BRSH PC+2
+00086d c05c      	RJMP _0x2060058
+00086e 85e9      	LDD  R30,Y+9
+00086f 30e0      	CPI  R30,0
+000870 f011      	BREQ _0x206005D
+000871 30e3      	CPI  R30,LOW(0x3)
+000872 f409      	BRNE _0x206005E
+                 _0x206005D:
+000873 c002      	RJMP _0x206005F
+                 _0x206005E:
+000874 30e7      	CPI  R30,LOW(0x7)
+000875 f409      	BRNE _0x2060060
+                 _0x206005F:
+000876 c002      	RJMP _0x2060061
+                 _0x2060060:
+000877 30e8      	CPI  R30,LOW(0x8)
+000878 f409      	BRNE _0x2060062
+                 _0x2060061:
+000879 c002      	RJMP _0x2060063
+                 _0x2060062:
+00087a 30e6      	CPI  R30,LOW(0x6)
+00087b f409      	BRNE _0x2060064
+                 _0x2060063:
+00087c c002      	RJMP _0x2060065
+                 _0x2060064:
+00087d 30e9      	CPI  R30,LOW(0x9)
+00087e f409      	BRNE _0x2060066
+                 _0x2060065:
+00087f c002      	RJMP _0x2060067
+                 _0x2060066:
+000880 30ea      	CPI  R30,LOW(0xA)
+000881 f421      	BRNE _0x206005B
+                 _0x2060067:
+000882 930a      	ST   -Y,R16
+000883 89e8      	LDD  R30,Y+16
+000884 940e 0aba 	CALL SUBOPT_0x3
+                 _0x206005B:
+                 _0x2060069:
+000886 931f      	PUSH R17
+000887 5f1f      	SUBI R17,-1
+000888 85ee      	LDD  R30,Y+14
+000889 91af      	POP  R26
+00088a 17ae      	CP   R26,R30
+00088b f5b8      	BRSH _0x206006B
+00088c 85a9      	LDD  R26,Y+9
+00088d 30a6      	CPI  R26,LOW(0x6)
+00088e f461      	BRNE _0x206006C
+00088f de64      	RCALL _ks0108_rddata_G103
+000890 de24      	RCALL _ks0108_setloc_G103
+000891 940e 0ad6 	CALL SUBOPT_0x7
+000893 93fa      	ST   -Y,R31
+000894 93ea      	ST   -Y,R30
+000895 de5e      	RCALL _ks0108_rddata_G103
+000896 2fae      	MOV  R26,R30
+000897 940e 0a82 	CALL _glcd_writemem
+000899 de3c      	RCALL _ks0108_nextx_G103
+00089a c027      	RJMP _0x206006D
+                 _0x206006C:
+00089b 85e9      	LDD  R30,Y+9
+00089c 30e9      	CPI  R30,LOW(0x9)
+00089d f411      	BRNE _0x2060071
+00089e e050      	LDI  R21,LOW(0)
+00089f c00e      	RJMP _0x2060072
+                 _0x2060071:
+0008a0 30ea      	CPI  R30,LOW(0xA)
+0008a1 f411      	BRNE _0x2060070
+0008a2 ef5f      	LDI  R21,LOW(255)
+0008a3 c00a      	RJMP _0x2060072
+                 _0x2060070:
+0008a4 940e 0ad6 	CALL SUBOPT_0x7
+0008a6 940e 0adf 	CALL SUBOPT_0x8
+0008a8 2f5e      	MOV  R21,R30
+0008a9 85e9      	LDD  R30,Y+9
+0008aa 30e7      	CPI  R30,LOW(0x7)
+0008ab f011      	BREQ _0x2060079
+0008ac 30e8      	CPI  R30,LOW(0x8)
+0008ad f421      	BRNE _0x206007A
+                 _0x2060079:
+                 _0x2060072:
+0008ae 940e 0ae5 	CALL SUBOPT_0x9
+0008b0 2f5e      	MOV  R21,R30
+0008b1 c006      	RJMP _0x206007B
+                 _0x206007A:
+0008b2 30e3      	CPI  R30,LOW(0x3)
+0008b3 f411      	BRNE _0x206007D
+0008b4 9550      	COM  R21
+0008b5 c002      	RJMP _0x206007E
+                 _0x206007D:
+0008b6 30e0      	CPI  R30,0
+0008b7 f421      	BRNE _0x2060080
+                 _0x206007E:
+                 _0x206007B:
+0008b8 2fa5      	MOV  R26,R21
+0008b9 940e 0ac0 	CALL SUBOPT_0x4
+0008bb c006      	RJMP _0x2060077
+                 _0x2060080:
+0008bc 940e 0ae9 	CALL SUBOPT_0xA
+0008be efef      	LDI  R30,LOW(255)
+0008bf 93ea      	ST   -Y,R30
+0008c0 85ad      	LDD  R26,Y+13
+0008c1 dece      	RCALL _ks0108_wrmasked_G103
+                 _0x2060077:
+                 _0x206006D:
+0008c2 cfc3      	RJMP _0x2060069
+                 _0x206006B:
+0008c3 85ef      	LDD  R30,Y+15
+0008c4 5fe8      	SUBI R30,-LOW(8)
+0008c5 87ef      	STD  Y+15,R30
+0008c6 85ed      	LDD  R30,Y+13
+0008c7 50e8      	SUBI R30,LOW(8)
+0008c8 87ed      	STD  Y+13,R30
+0008c9 c0d1      	RJMP _0x2060081
+                 _0x2060058:
+0008ca 855d      	LDD  R21,Y+13
+0008cb e020      	LDI  R18,LOW(0)
+0008cc e0e0      	LDI  R30,LOW(0)
+0008cd 87ed      	STD  Y+13,R30
+0008ce c07a      	RJMP _0x2060082
+                 _0x2060057:
+0008cf 2fe3      	MOV  R30,R19
+0008d0 85ad      	LDD  R26,Y+13
+0008d1 0fae      	ADD  R26,R30
+0008d2 30a9      	CPI  R26,LOW(0x9)
+0008d3 f420      	BRSH _0x2060083
+0008d4 852d      	LDD  R18,Y+13
+0008d5 e0e0      	LDI  R30,LOW(0)
+0008d6 87ed      	STD  Y+13,R30
+0008d7 c003      	RJMP _0x2060084
+                 _0x2060083:
+0008d8 e0e8      	LDI  R30,LOW(8)
+0008d9 1be3      	SUB  R30,R19
+0008da 2f2e      	MOV  R18,R30
+                 _0x2060084:
+0008db 933a      	ST   -Y,R19
+0008dc 2fa2      	MOV  R26,R18
+0008dd 940e 0a30 	CALL _glcd_getmask
+0008df 2f4e      	MOV  R20,R30
+0008e0 85e9      	LDD  R30,Y+9
+0008e1 30e6      	CPI  R30,LOW(0x6)
+0008e2 f4f1      	BRNE _0x2060088
+                 _0x2060089:
+0008e3 931f      	PUSH R17
+0008e4 5f1f      	SUBI R17,-1
+0008e5 85ee      	LDD  R30,Y+14
+0008e6 91af      	POP  R26
+0008e7 17ae      	CP   R26,R30
+0008e8 f4b8      	BRSH _0x206008B
+0008e9 940e 0aef 	CALL SUBOPT_0xB
+0008eb 2fae      	MOV  R26,R30
+0008ec 2fe3      	MOV  R30,R19
+0008ed 940e 0b2a 	CALL __LSRB12
+0008ef 940e 0af6 	CALL SUBOPT_0xC
+0008f1 2fe3      	MOV  R30,R19
+0008f2 2fa4      	MOV  R26,R20
+0008f3 940e 0b2a 	CALL __LSRB12
+0008f5 95e0      	COM  R30
+0008f6 21e1      	AND  R30,R1
+0008f7 2b5e      	OR   R21,R30
+0008f8 940e 0ad6 	CALL SUBOPT_0x7
+0008fa 93fa      	ST   -Y,R31
+0008fb 93ea      	ST   -Y,R30
+0008fc 2fa5      	MOV  R26,R21
+0008fd 940e 0a82 	CALL _glcd_writemem
+0008ff cfe3      	RJMP _0x2060089
+                 _0x206008B:
+000900 c02c      	RJMP _0x2060087
+                 _0x2060088:
+000901 30e9      	CPI  R30,LOW(0x9)
+000902 f411      	BRNE _0x206008C
+000903 e050      	LDI  R21,LOW(0)
+000904 c003      	RJMP _0x206008D
+                 _0x206008C:
+000905 30ea      	CPI  R30,LOW(0xA)
+000906 f4a9      	BRNE _0x2060093
+000907 ef5f      	LDI  R21,LOW(255)
+                 _0x206008D:
+000908 940e 0ae5 	CALL SUBOPT_0x9
+00090a 2fae      	MOV  R26,R30
+00090b 2fe3      	MOV  R30,R19
+00090c 940e 0b22 	CALL __LSLB12
+00090e 2f5e      	MOV  R21,R30
+                 _0x2060090:
+00090f 931f      	PUSH R17
+000910 5f1f      	SUBI R17,-1
+000911 85ee      	LDD  R30,Y+14
+000912 91af      	POP  R26
+000913 17ae      	CP   R26,R30
+000914 f430      	BRSH _0x2060092
+000915 940e 0ae9 	CALL SUBOPT_0xA
+000917 934a      	ST   -Y,R20
+000918 e0a0      	LDI  R26,LOW(0)
+000919 de76      	RCALL _ks0108_wrmasked_G103
+00091a cff4      	RJMP _0x2060090
+                 _0x2060092:
+00091b c011      	RJMP _0x2060087
+                 _0x2060093:
+                 _0x2060094:
+00091c 931f      	PUSH R17
+00091d 5f1f      	SUBI R17,-1
+00091e 85ee      	LDD  R30,Y+14
+00091f 91af      	POP  R26
+000920 17ae      	CP   R26,R30
+000921 f458      	BRSH _0x2060096
+000922 940e 0b01 	CALL SUBOPT_0xD
+000924 2fae      	MOV  R26,R30
+000925 2fe3      	MOV  R30,R19
+000926 940e 0b22 	CALL __LSLB12
+000928 93ea      	ST   -Y,R30
+000929 934a      	ST   -Y,R20
+00092a 85ad      	LDD  R26,Y+13
+00092b de64      	RCALL _ks0108_wrmasked_G103
+00092c cfef      	RJMP _0x2060094
+                 _0x2060096:
+                 _0x2060087:
+00092d 85ed      	LDD  R30,Y+13
+00092e 30e0      	CPI  R30,0
+00092f f409      	BRNE _0x2060097
+000930 c073      	RJMP _0x2060056
+                 _0x2060097:
+000931 85ad      	LDD  R26,Y+13
+000932 30a8      	CPI  R26,LOW(0x8)
+000933 f428      	BRSH _0x2060098
+000934 85ed      	LDD  R30,Y+13
+000935 1be2      	SUB  R30,R18
+000936 2f5e      	MOV  R21,R30
+000937 e0e0      	LDI  R30,LOW(0)
+000938 c003      	RJMP _0x20600AD
+                 _0x2060098:
+000939 2f53      	MOV  R21,R19
+00093a 85ed      	LDD  R30,Y+13
+00093b 50e8      	SUBI R30,LOW(8)
+                 _0x20600AD:
+00093c 87ed      	STD  Y+13,R30
+00093d e010      	LDI  R17,LOW(0)
+00093e 85ef      	LDD  R30,Y+15
+00093f 5fe8      	SUBI R30,-LOW(8)
+000940 87ef      	STD  Y+15,R30
+000941 e0e8      	LDI  R30,LOW(8)
+000942 1be3      	SUB  R30,R19
+000943 2f2e      	MOV  R18,R30
+000944 8908      	LDD  R16,Y+16
+000945 85ea      	LDD  R30,Y+10
+000946 85fb      	LDD  R31,Y+10+1
+000947 83ee      	STD  Y+6,R30
+000948 83ff      	STD  Y+6+1,R31
+                 _0x2060082:
+000949 2fe5      	MOV  R30,R21
+00094a e0f0      	LDI  R31,0
+00094b 5aee      	SUBI R30,LOW(-__glcd_mask*2)
+00094c 4ff5      	SBCI R31,HIGH(-__glcd_mask*2)
+00094d 9144      	LPM  R20,Z
+00094e 85e9      	LDD  R30,Y+9
+00094f 30e6      	CPI  R30,LOW(0x6)
+000950 f4f1      	BRNE _0x206009D
+                 _0x206009E:
+000951 931f      	PUSH R17
+000952 5f1f      	SUBI R17,-1
+000953 85ee      	LDD  R30,Y+14
+000954 91af      	POP  R26
+000955 17ae      	CP   R26,R30
+000956 f4b8      	BRSH _0x20600A0
+000957 940e 0aef 	CALL SUBOPT_0xB
+000959 2fae      	MOV  R26,R30
+00095a 2fe2      	MOV  R30,R18
+00095b 940e 0b22 	CALL __LSLB12
+00095d 940e 0af6 	CALL SUBOPT_0xC
+00095f 2fe2      	MOV  R30,R18
+000960 2fa4      	MOV  R26,R20
+000961 940e 0b22 	CALL __LSLB12
+000963 95e0      	COM  R30
+000964 21e1      	AND  R30,R1
+000965 2b5e      	OR   R21,R30
+000966 940e 0ad6 	CALL SUBOPT_0x7
+000968 93fa      	ST   -Y,R31
+000969 93ea      	ST   -Y,R30
+00096a 2fa5      	MOV  R26,R21
+00096b 940e 0a82 	CALL _glcd_writemem
+00096d cfe3      	RJMP _0x206009E
+                 _0x20600A0:
+00096e c02c      	RJMP _0x206009C
+                 _0x206009D:
+00096f 30e9      	CPI  R30,LOW(0x9)
+000970 f411      	BRNE _0x20600A1
+000971 e050      	LDI  R21,LOW(0)
+000972 c003      	RJMP _0x20600A2
+                 _0x20600A1:
+000973 30ea      	CPI  R30,LOW(0xA)
+000974 f4a9      	BRNE _0x20600A8
+000975 ef5f      	LDI  R21,LOW(255)
+                 _0x20600A2:
+000976 940e 0ae5 	CALL SUBOPT_0x9
+000978 2fae      	MOV  R26,R30
+000979 2fe2      	MOV  R30,R18
+00097a 940e 0b2a 	CALL __LSRB12
+00097c 2f5e      	MOV  R21,R30
+                 _0x20600A5:
+00097d 931f      	PUSH R17
+00097e 5f1f      	SUBI R17,-1
+00097f 85ee      	LDD  R30,Y+14
+000980 91af      	POP  R26
+000981 17ae      	CP   R26,R30
+000982 f430      	BRSH _0x20600A7
+000983 940e 0ae9 	CALL SUBOPT_0xA
+000985 934a      	ST   -Y,R20
+000986 e0a0      	LDI  R26,LOW(0)
+000987 de08      	RCALL _ks0108_wrmasked_G103
+000988 cff4      	RJMP _0x20600A5
+                 _0x20600A7:
+000989 c011      	RJMP _0x206009C
+                 _0x20600A8:
+                 _0x20600A9:
+00098a 931f      	PUSH R17
+00098b 5f1f      	SUBI R17,-1
+00098c 85ee      	LDD  R30,Y+14
+00098d 91af      	POP  R26
+00098e 17ae      	CP   R26,R30
+00098f f458      	BRSH _0x20600AB
+000990 940e 0b01 	CALL SUBOPT_0xD
+000992 2fae      	MOV  R26,R30
+000993 2fe2      	MOV  R30,R18
+000994 940e 0b2a 	CALL __LSRB12
+000996 93ea      	ST   -Y,R30
+000997 934a      	ST   -Y,R20
+000998 85ad      	LDD  R26,Y+13
+000999 ddf6      	RCALL _ks0108_wrmasked_G103
+00099a cfef      	RJMP _0x20600A9
+                 _0x20600AB:
+                 _0x206009C:
+                 _0x2060081:
+00099b 85e8      	LDD  R30,Y+8
+00099c 85aa      	LDD  R26,Y+10
+00099d 85bb      	LDD  R27,Y+10+1
+00099e e0f0      	LDI  R31,0
+00099f 0fea      	ADD  R30,R26
+0009a0 1ffb      	ADC  R31,R27
+0009a1 87ea      	STD  Y+10,R30
+0009a2 87fb      	STD  Y+10+1,R31
+0009a3 ceb9      	RJMP _0x2060054
+                 _0x2060056:
+                 _0x2120005:
+0009a4 940e 0b86 	CALL __LOADLOCR6
+0009a6 9661      	ADIW R28,17
+0009a7 9508      	RET
+                 ; .FEND
+                 
+                 	.CSEG
+                 _glcd_clipx:
+                 ; .FSTART _glcd_clipx
+0009a8 940e 0b0e 	CALL SUBOPT_0xE
+0009aa f01c      	BRLT _0x2080003
+0009ab e0e0      	LDI  R30,LOW(0)
+0009ac e0f0      	LDI  R31,HIGH(0)
+0009ad c08b      	RJMP _0x2120003
+                 _0x2080003:
+0009ae 81a8      	LD   R26,Y
+0009af 81b9      	LDD  R27,Y+1
+0009b0 38a0      	CPI  R26,LOW(0x80)
+0009b1 e0e0      	LDI  R30,HIGH(0x80)
+0009b2 07be      	CPC  R27,R30
+0009b3 f01c      	BRLT _0x2080004
+0009b4 e7ef      	LDI  R30,LOW(127)
+0009b5 e0f0      	LDI  R31,HIGH(127)
+0009b6 c082      	RJMP _0x2120003
+                 _0x2080004:
+0009b7 81e8      	LD   R30,Y
+0009b8 81f9      	LDD  R31,Y+1
+0009b9 c07f      	RJMP _0x2120003
+                 ; .FEND
+                 _glcd_clipy:
+                 ; .FSTART _glcd_clipy
+0009ba 940e 0b0e 	CALL SUBOPT_0xE
+0009bc f01c      	BRLT _0x2080005
+0009bd e0e0      	LDI  R30,LOW(0)
+0009be e0f0      	LDI  R31,HIGH(0)
+0009bf c079      	RJMP _0x2120003
+                 _0x2080005:
+0009c0 81a8      	LD   R26,Y
+0009c1 81b9      	LDD  R27,Y+1
+0009c2 34a0      	CPI  R26,LOW(0x40)
+0009c3 e0e0      	LDI  R30,HIGH(0x40)
+0009c4 07be      	CPC  R27,R30
+0009c5 f01c      	BRLT _0x2080006
+0009c6 e3ef      	LDI  R30,LOW(63)
+0009c7 e0f0      	LDI  R31,HIGH(63)
+0009c8 c070      	RJMP _0x2120003
+                 _0x2080006:
+0009c9 81e8      	LD   R30,Y
+0009ca 81f9      	LDD  R31,Y+1
+0009cb c06d      	RJMP _0x2120003
+                 ; .FEND
+                 _glcd_imagesize:
+                 ; .FSTART _glcd_imagesize
+0009cc 93aa      	ST   -Y,R26
+0009cd 931a      	ST   -Y,R17
+0009ce 81aa      	LDD  R26,Y+2
+0009cf 38a0      	CPI  R26,LOW(0x80)
+0009d0 f418      	BRSH _0x2080008
+0009d1 81a9      	LDD  R26,Y+1
+0009d2 34a0      	CPI  R26,LOW(0x40)
+0009d3 f030      	BRLO _0x2080007
+                 _0x2080008:
+                +
+0009d4 e0e0     +LDI R30 , LOW ( 0x0 )
+0009d5 e0f0     +LDI R31 , HIGH ( 0x0 )
+0009d6 e060     +LDI R22 , BYTE3 ( 0x0 )
+0009d7 e070     +LDI R23 , BYTE4 ( 0x0 )
+                 	__GETD1N 0x0
+0009d8 8118      	LDD  R17,Y+0
+0009d9 c0a6      	RJMP _0x2120002
+                 _0x2080007:
+0009da 81e9      	LDD  R30,Y+1
+0009db 70e7      	ANDI R30,LOW(0x7)
+0009dc 2f1e      	MOV  R17,R30
+0009dd 81e9      	LDD  R30,Y+1
+0009de 95e6      	LSR  R30
+0009df 95e6      	LSR  R30
+0009e0 95e6      	LSR  R30
+0009e1 83e9      	STD  Y+1,R30
+0009e2 3010      	CPI  R17,0
+0009e3 f011      	BREQ _0x208000A
+0009e4 5fef      	SUBI R30,-LOW(1)
+0009e5 83e9      	STD  Y+1,R30
+                 _0x208000A:
+0009e6 81aa      	LDD  R26,Y+2
+0009e7 27bb      	CLR  R27
+0009e8 2788      	CLR  R24
+0009e9 2799      	CLR  R25
+0009ea 81e9      	LDD  R30,Y+1
+0009eb 27ff      	CLR  R31
+0009ec 2766      	CLR  R22
+0009ed 2777      	CLR  R23
+0009ee 940e 0b3a 	CALL __MULD12U
+                +
+0009f0 5fec     +SUBI R30 , LOW ( - 4 )
+0009f1 4fff     +SBCI R31 , HIGH ( - 4 )
+0009f2 4f6f     +SBCI R22 , BYTE3 ( - 4 )
+0009f3 4f7f     +SBCI R23 , BYTE4 ( - 4 )
+                 	__ADDD1N 4
+0009f4 8118      	LDD  R17,Y+0
+0009f5 c08a      	RJMP _0x2120002
+                 ; .FEND
+                 _glcd_putimagef:
+                 ; .FSTART _glcd_putimagef
+0009f6 93aa      	ST   -Y,R26
+0009f7 940e 0b81 	CALL __SAVELOCR4
+0009f9 81ac      	LDD  R26,Y+4
+0009fa 30a5      	CPI  R26,LOW(0x5)
+0009fb f500      	BRSH _0x2080038
+0009fc 81ed      	LDD  R30,Y+5
+0009fd 81fe      	LDD  R31,Y+5+1
+0009fe 9105      	LPM  R16,Z+
+0009ff 940e 0b15 	CALL SUBOPT_0xF
+000a01 9115      	LPM  R17,Z+
+000a02 940e 0b15 	CALL SUBOPT_0xF
+000a04 9125      	LPM  R18,Z+
+000a05 940e 0b15 	CALL SUBOPT_0xF
+000a07 9135      	LPM  R19,Z+
+000a08 83ed      	STD  Y+5,R30
+000a09 83fe      	STD  Y+5+1,R31
+000a0a 85e8      	LDD  R30,Y+8
+000a0b 93ea      	ST   -Y,R30
+000a0c 85e8      	LDD  R30,Y+8
+000a0d 93ea      	ST   -Y,R30
+000a0e 930a      	ST   -Y,R16
+000a0f 932a      	ST   -Y,R18
+000a10 e0e1      	LDI  R30,LOW(1)
+000a11 93ea      	ST   -Y,R30
+000a12 85ea      	LDD  R30,Y+10
+000a13 85fb      	LDD  R31,Y+10+1
+000a14 93fa      	ST   -Y,R31
+000a15 93ea      	ST   -Y,R30
+000a16 85ab      	LDD  R26,Y+11
+000a17 ddb3      	RCALL _glcd_block
+000a18 930a      	ST   -Y,R16
+000a19 2fa2      	MOV  R26,R18
+000a1a dfb1      	RCALL _glcd_imagesize
+000a1b c004      	RJMP _0x2120004
+                 _0x2080038:
+                +
+000a1c e0e0     +LDI R30 , LOW ( 0x0 )
+000a1d e0f0     +LDI R31 , HIGH ( 0x0 )
+000a1e e060     +LDI R22 , BYTE3 ( 0x0 )
+000a1f e070     +LDI R23 , BYTE4 ( 0x0 )
+                 	__GETD1N 0x0
+                 _0x2120004:
+000a20 940e 0b88 	CALL __LOADLOCR4
+000a22 9629      	ADIW R28,9
+000a23 9508      	RET
+                 ; .FEND
+                 _glcd_moveto:
+                 ; .FSTART _glcd_moveto
+000a24 93aa      	ST   -Y,R26
+000a25 81a9      	LDD  R26,Y+1
+000a26 27bb      	CLR  R27
+000a27 df80      	RCALL _glcd_clipx
+                +
+000a28 93e0 0262+STS _glcd_state + ( 2 ) , R30
+                 	__PUTB1MN _glcd_state,2
+000a2a 81a8      	LD   R26,Y
+000a2b 27bb      	CLR  R27
+000a2c df8d      	RCALL _glcd_clipy
+                +
+000a2d 93e0 0263+STS _glcd_state + ( 3 ) , R30
+                 	__PUTB1MN _glcd_state,3
+000a2f c009      	RJMP _0x2120003
+                 ; .FEND
+                 
+                 	.CSEG
+                 
+                 	.CSEG
+                 
+                 	.CSEG
+                 _glcd_getmask:
+                 ; .FSTART _glcd_getmask
+000a30 93aa      	ST   -Y,R26
+000a31 81e8      	LD   R30,Y
+000a32 e0f0      	LDI  R31,0
+000a33 5aee      	SUBI R30,LOW(-__glcd_mask*2)
+000a34 4ff5      	SBCI R31,HIGH(-__glcd_mask*2)
+000a35 91a4      	LPM  R26,Z
+000a36 81e9      	LDD  R30,Y+1
+000a37 940e 0b22 	CALL __LSLB12
+                 _0x2120003:
+000a39 9622      	ADIW R28,2
+000a3a 9508      	RET
+                 ; .FEND
+                 _glcd_mappixcolor1bit:
+                 ; .FSTART _glcd_mappixcolor1bit
+000a3b 93aa      	ST   -Y,R26
+000a3c 931a      	ST   -Y,R17
+000a3d 81e9      	LDD  R30,Y+1
+000a3e 30e7      	CPI  R30,LOW(0x7)
+000a3f f011      	BREQ _0x2100007
+000a40 30ea      	CPI  R30,LOW(0xA)
+000a41 f419      	BRNE _0x2100008
+                 _0x2100007:
+000a42 9110 0260 	LDS  R17,_glcd_state
+000a44 c009      	RJMP _0x2100009
+                 _0x2100008:
+000a45 30e9      	CPI  R30,LOW(0x9)
+000a46 f419      	BRNE _0x210000B
+                +
+000a47 9110 0261+LDS R17 , _glcd_state + ( 1 )
+                 	__GETBRMN 17,_glcd_state,1
+000a49 c004      	RJMP _0x2100009
+                 _0x210000B:
+000a4a 30e8      	CPI  R30,LOW(0x8)
+000a4b f4a1      	BRNE _0x2100005
+                +
+000a4c 9110 0270+LDS R17 , _glcd_state + ( 16 )
+                 	__GETBRMN 17,_glcd_state,16
+                 _0x2100009:
+                +
+000a4e 91e0 0261+LDS R30 , _glcd_state + ( 1 )
+                 	__GETB1MN _glcd_state,1
+000a50 30e0      	CPI  R30,0
+000a51 f049      	BREQ _0x210000E
+000a52 3010      	CPI  R17,0
+000a53 f019      	BREQ _0x210000F
+000a54 efef      	LDI  R30,LOW(255)
+000a55 8118      	LDD  R17,Y+0
+000a56 c029      	RJMP _0x2120002
+                 _0x210000F:
+000a57 81ea      	LDD  R30,Y+2
+000a58 95e0      	COM  R30
+000a59 8118      	LDD  R17,Y+0
+000a5a c025      	RJMP _0x2120002
+                 _0x210000E:
+000a5b 3010      	CPI  R17,0
+000a5c f419      	BRNE _0x2100011
+000a5d e0e0      	LDI  R30,LOW(0)
+000a5e 8118      	LDD  R17,Y+0
+000a5f c020      	RJMP _0x2120002
+                 _0x2100011:
+                 _0x2100005:
+000a60 81ea      	LDD  R30,Y+2
+000a61 8118      	LDD  R17,Y+0
+000a62 c01d      	RJMP _0x2120002
+                 ; .FEND
+                 _glcd_readmem:
+                 ; .FSTART _glcd_readmem
+000a63 93ba      	ST   -Y,R27
+000a64 93aa      	ST   -Y,R26
+000a65 81ea      	LDD  R30,Y+2
+000a66 30e1      	CPI  R30,LOW(0x1)
+000a67 f421      	BRNE _0x2100015
+000a68 81e8      	LD   R30,Y
+000a69 81f9      	LDD  R31,Y+1
+000a6a 91e4      	LPM  R30,Z
+000a6b c014      	RJMP _0x2120002
+                 _0x2100015:
+000a6c 30e2      	CPI  R30,LOW(0x2)
+000a6d f429      	BRNE _0x2100016
+000a6e 81a8      	LD   R26,Y
+000a6f 81b9      	LDD  R27,Y+1
+000a70 940e 0b5e 	CALL __EEPROMRDB
+000a72 c00d      	RJMP _0x2120002
+                 _0x2100016:
+000a73 30e3      	CPI  R30,LOW(0x3)
+000a74 f441      	BRNE _0x2100018
+000a75 81a8      	LD   R26,Y
+000a76 81b9      	LDD  R27,Y+1
+                +
+000a77 91e0 0279+LDS R30 , _glcd_state + ( 25 )
+000a79 91f0 027a+LDS R31 , _glcd_state + ( 25 ) + 1
+000a7b 9509     +ICALL
+                 	__CALL1MN _glcd_state,25
+000a7c c003      	RJMP _0x2120002
+                 _0x2100018:
+000a7d 81a8      	LD   R26,Y
+000a7e 81b9      	LDD  R27,Y+1
+000a7f 91ec      	LD   R30,X
+                 _0x2120002:
+000a80 9623      	ADIW R28,3
+000a81 9508      	RET
+                 ; .FEND
+                 _glcd_writemem:
+                 ; .FSTART _glcd_writemem
+000a82 93aa      	ST   -Y,R26
+000a83 81eb      	LDD  R30,Y+3
+000a84 30e0      	CPI  R30,0
+000a85 f429      	BRNE _0x210001C
+000a86 81e8      	LD   R30,Y
+000a87 81a9      	LDD  R26,Y+1
+000a88 81ba      	LDD  R27,Y+1+1
+000a89 93ec      	ST   X,R30
+000a8a c014      	RJMP _0x210001B
+                 _0x210001C:
+000a8b 30e2      	CPI  R30,LOW(0x2)
+000a8c f431      	BRNE _0x210001D
+000a8d 81e8      	LD   R30,Y
+000a8e 81a9      	LDD  R26,Y+1
+000a8f 81ba      	LDD  R27,Y+1+1
+000a90 940e 0b6a 	CALL __EEPROMWRB
+000a92 c00c      	RJMP _0x210001B
+                 _0x210001D:
+000a93 30e3      	CPI  R30,LOW(0x3)
+000a94 f451      	BRNE _0x210001B
+000a95 81e9      	LDD  R30,Y+1
+000a96 81fa      	LDD  R31,Y+1+1
+000a97 93fa      	ST   -Y,R31
+000a98 93ea      	ST   -Y,R30
+000a99 81aa      	LDD  R26,Y+2
+                +
+000a9a 91e0 027b+LDS R30 , _glcd_state + ( 27 )
+000a9c 91f0 027c+LDS R31 , _glcd_state + ( 27 ) + 1
+000a9e 9509     +ICALL
+                 	__CALL1MN _glcd_state,27
+                 _0x210001B:
+                 _0x2120001:
+000a9f 9624      	ADIW R28,4
+000aa0 9508      	RET
+                 ; .FEND
+                 
+                 	.DSEG
+                 _glcd_state:
+000260           	.BYTE 0x1D
+                 _current_pass:
+00027d           	.BYTE 0xE
+                 _message:
+00028b           	.BYTE 0x24
+                 _recieved_from_usart:
+0002af           	.BYTE 0x5
+                 __seed_G101:
+0002b4           	.BYTE 0x4
+                 _ks0108_coord_G103:
+0002b8           	.BYTE 0x3
+                 
+                 	.CSEG
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 2 TIMES, CODE SIZE REDUCTION:5 WORDS
+                 SUBOPT_0x0:
+000aa1 9ac1      	SBI  0x18,1
+000aa2 e0a2      	LDI  R26,LOW(2)
+000aa3 e0b0      	LDI  R27,0
+000aa4 940e 0b18 	CALL _delay_ms
+000aa6 98c1      	CBI  0x18,1
+000aa7 e0a2      	LDI  R26,LOW(2)
+000aa8 e0b0      	LDI  R27,0
+000aa9 940c 0b18 	JMP  _delay_ms
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 3 TIMES, CODE SIZE REDUCTION:5 WORDS
+                 SUBOPT_0x1:
+000aab 940e 05ca 	CALL _LCD_command
+000aad e0a2      	LDI  R26,LOW(2)
+000aae e0b0      	LDI  R27,0
+000aaf 940c 0b18 	JMP  _delay_ms
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 2 TIMES, CODE SIZE REDUCTION:4 WORDS
+                 SUBOPT_0x2:
+000ab1 98c3      	CBI  0x18,3
+000ab2 efef      	LDI  R30,LOW(255)
+000ab3 bbea      	OUT  0x1A,R30
+000ab4 81e8      	LD   R30,Y
+000ab5 bbeb      	OUT  0x1B,R30
+000ab6 940e 0687 	CALL _ks0108_enable_G103
+000ab8 940c 068b 	JMP  _ks0108_disable_G103
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 2 TIMES, CODE SIZE REDUCTION:1 WORDS
+                 SUBOPT_0x3:
+000aba 95e6      	LSR  R30
+000abb 95e6      	LSR  R30
+000abc 95e6      	LSR  R30
+000abd 2fae      	MOV  R26,R30
+000abe 940c 06c7 	JMP  _ks0108_gotoxp_G103
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 3 TIMES, CODE SIZE REDUCTION:1 WORDS
+                 SUBOPT_0x4:
+000ac0 940e 06eb 	CALL _ks0108_wrdata_G103
+000ac2 940c 06d6 	JMP  _ks0108_nextx_G103
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 3 TIMES, CODE SIZE REDUCTION:1 WORDS
+                 SUBOPT_0x5:
+000ac4 0fea      	ADD  R30,R26
+000ac5 1ffb      	ADC  R31,R27
+000ac6 83ee      	STD  Y+6,R30
+000ac7 83ff      	STD  Y+6+1,R31
+000ac8 9508      	RET
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 2 TIMES, CODE SIZE REDUCTION:8 WORDS
+                 SUBOPT_0x6:
+000ac9 85ec      	LDD  R30,Y+12
+000aca 93ea      	ST   -Y,R30
+000acb 81ef      	LDD  R30,Y+7
+000acc 85f8      	LDD  R31,Y+7+1
+000acd 9631      	ADIW R30,1
+000ace 83ef      	STD  Y+7,R30
+000acf 87f8      	STD  Y+7+1,R31
+000ad0 9731      	SBIW R30,1
+000ad1 93fa      	ST   -Y,R31
+000ad2 93ea      	ST   -Y,R30
+000ad3 e0a0      	LDI  R26,LOW(0)
+000ad4 940c 0a82 	JMP  _glcd_writemem
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 4 TIMES, CODE SIZE REDUCTION:15 WORDS
+                 SUBOPT_0x7:
+000ad6 85ec      	LDD  R30,Y+12
+000ad7 93ea      	ST   -Y,R30
+000ad8 81ef      	LDD  R30,Y+7
+000ad9 85f8      	LDD  R31,Y+7+1
+000ada 9631      	ADIW R30,1
+000adb 83ef      	STD  Y+7,R30
+000adc 87f8      	STD  Y+7+1,R31
+000add 9731      	SBIW R30,1
+000ade 9508      	RET
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 3 TIMES, CODE SIZE REDUCTION:5 WORDS
+                 SUBOPT_0x8:
+000adf 2766      	CLR  R22
+000ae0 2777      	CLR  R23
+000ae1 01df      	MOVW R26,R30
+000ae2 01cb      	MOVW R24,R22
+000ae3 940c 0a63 	JMP  _glcd_readmem
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 3 TIMES, CODE SIZE REDUCTION:1 WORDS
+                 SUBOPT_0x9:
+000ae5 935a      	ST   -Y,R21
+000ae6 85aa      	LDD  R26,Y+10
+000ae7 940c 0a3b 	JMP  _glcd_mappixcolor1bit
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 3 TIMES, CODE SIZE REDUCTION:3 WORDS
+                 SUBOPT_0xA:
+000ae9 930a      	ST   -Y,R16
+000aea 9503      	INC  R16
+000aeb 89e8      	LDD  R30,Y+16
+000aec 93ea      	ST   -Y,R30
+000aed 935a      	ST   -Y,R21
+000aee 9508      	RET
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 2 TIMES, CODE SIZE REDUCTION:1 WORDS
+                 SUBOPT_0xB:
+000aef 930a      	ST   -Y,R16
+000af0 9503      	INC  R16
+000af1 89a8      	LDD  R26,Y+16
+000af2 940e 06fd 	CALL _ks0108_rdbyte_G103
+000af4 23e4      	AND  R30,R20
+000af5 9508      	RET
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 2 TIMES, CODE SIZE REDUCTION:5 WORDS
+                 SUBOPT_0xC:
+000af6 2f5e      	MOV  R21,R30
+000af7 85ec      	LDD  R30,Y+12
+000af8 93ea      	ST   -Y,R30
+000af9 81af      	LDD  R26,Y+7
+000afa 85b8      	LDD  R27,Y+7+1
+000afb 2788      	CLR  R24
+000afc 2799      	CLR  R25
+000afd 940e 0a63 	CALL _glcd_readmem
+000aff 2e1e      	MOV  R1,R30
+000b00 9508      	RET
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 2 TIMES, CODE SIZE REDUCTION:9 WORDS
+                 SUBOPT_0xD:
+000b01 930a      	ST   -Y,R16
+000b02 9503      	INC  R16
+000b03 89e8      	LDD  R30,Y+16
+000b04 93ea      	ST   -Y,R30
+000b05 85ee      	LDD  R30,Y+14
+000b06 93ea      	ST   -Y,R30
+000b07 85e9      	LDD  R30,Y+9
+000b08 85fa      	LDD  R31,Y+9+1
+000b09 9631      	ADIW R30,1
+000b0a 87e9      	STD  Y+9,R30
+000b0b 87fa      	STD  Y+9+1,R31
+000b0c 9731      	SBIW R30,1
+000b0d cfd1      	RJMP SUBOPT_0x8
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 2 TIMES, CODE SIZE REDUCTION:1 WORDS
+                 SUBOPT_0xE:
+000b0e 93ba      	ST   -Y,R27
+000b0f 93aa      	ST   -Y,R26
+000b10 81a8      	LD   R26,Y
+000b11 81b9      	LDD  R27,Y+1
+000b12 940e 0b7b 	CALL __CPW02
+000b14 9508      	RET
+                 
+                 ;OPTIMIZER ADDED SUBROUTINE, CALLED 3 TIMES, CODE SIZE REDUCTION:1 WORDS
+                 SUBOPT_0xF:
+000b15 83ed      	STD  Y+5,R30
+000b16 83fe      	STD  Y+5+1,R31
+000b17 9508      	RET
+                 
+                 
+                 	.CSEG
+                 _delay_ms:
+000b18 9610      	adiw r26,0
+000b19 f039      	breq __delay_ms1
+                 __delay_ms0:
+000b1a 95a8      	wdr
+                +
+000b1b ed80     +LDI R24 , LOW ( 0x7D0 )
+000b1c e097     +LDI R25 , HIGH ( 0x7D0 )
+                +__DELAY_USW_LOOP :
+000b1d 9701     +SBIW R24 , 1
+000b1e f7f1     +BRNE __DELAY_USW_LOOP
+                 	__DELAY_USW 0x7D0
+000b1f 9711      	sbiw r26,1
+000b20 f7c9      	brne __delay_ms0
+                 __delay_ms1:
+000b21 9508      	ret
+                 
+                 __LSLB12:
+000b22 23ee      	TST  R30
+000b23 2e0e      	MOV  R0,R30
+000b24 2fea      	MOV  R30,R26
+000b25 f019      	BREQ __LSLB12R
+                 __LSLB12L:
+000b26 0fee      	LSL  R30
+000b27 940a      	DEC  R0
+000b28 f7e9      	BRNE __LSLB12L
+                 __LSLB12R:
+000b29 9508      	RET
+                 
+                 __LSRB12:
+000b2a 23ee      	TST  R30
+000b2b 2e0e      	MOV  R0,R30
+000b2c 2fea      	MOV  R30,R26
+000b2d f019      	BREQ __LSRB12R
+                 __LSRB12L:
+000b2e 95e6      	LSR  R30
+000b2f 940a      	DEC  R0
+000b30 f7e9      	BRNE __LSRB12L
+                 __LSRB12R:
+000b31 9508      	RET
+                 
+                 __MULW12U:
+000b32 9ffa      	MUL  R31,R26
+000b33 2df0      	MOV  R31,R0
+000b34 9feb      	MUL  R30,R27
+000b35 0df0      	ADD  R31,R0
+000b36 9fea      	MUL  R30,R26
+000b37 2de0      	MOV  R30,R0
+000b38 0df1      	ADD  R31,R1
+000b39 9508      	RET
+                 
+                 __MULD12U:
+000b3a 9f7a      	MUL  R23,R26
+000b3b 2d70      	MOV  R23,R0
+000b3c 9f6b      	MUL  R22,R27
+000b3d 0d70      	ADD  R23,R0
+000b3e 9ff8      	MUL  R31,R24
+000b3f 0d70      	ADD  R23,R0
+000b40 9fe9      	MUL  R30,R25
+000b41 0d70      	ADD  R23,R0
+000b42 9f6a      	MUL  R22,R26
+000b43 2d60      	MOV  R22,R0
+000b44 0d71      	ADD  R23,R1
+000b45 9ffb      	MUL  R31,R27
+000b46 0d60      	ADD  R22,R0
+000b47 1d71      	ADC  R23,R1
+000b48 9fe8      	MUL  R30,R24
+000b49 0d60      	ADD  R22,R0
+000b4a 1d71      	ADC  R23,R1
+000b4b 2788      	CLR  R24
+000b4c 9ffa      	MUL  R31,R26
+000b4d 2df0      	MOV  R31,R0
+000b4e 0d61      	ADD  R22,R1
+000b4f 1f78      	ADC  R23,R24
+000b50 9feb      	MUL  R30,R27
+000b51 0df0      	ADD  R31,R0
+000b52 1d61      	ADC  R22,R1
+000b53 1f78      	ADC  R23,R24
+000b54 9fea      	MUL  R30,R26
+000b55 2de0      	MOV  R30,R0
+000b56 0df1      	ADD  R31,R1
+000b57 1f68      	ADC  R22,R24
+000b58 1f78      	ADC  R23,R24
+000b59 9508      	RET
+                 
+                 __GETW1P:
+000b5a 91ed      	LD   R30,X+
+000b5b 91fc      	LD   R31,X
+000b5c 9711      	SBIW R26,1
+000b5d 9508      	RET
+                 
+                 __EEPROMRDB:
+000b5e 99e1      	SBIC EECR,EEWE
+000b5f cffe      	RJMP __EEPROMRDB
+000b60 93ff      	PUSH R31
+000b61 b7ff      	IN   R31,SREG
+000b62 94f8      	CLI
+000b63 bbae      	OUT  EEARL,R26
+000b64 bbbf      	OUT  EEARH,R27
+000b65 9ae0      	SBI  EECR,EERE
+000b66 b3ed      	IN   R30,EEDR
+000b67 bfff      	OUT  SREG,R31
+000b68 91ff      	POP  R31
+000b69 9508      	RET
+                 
+                 __EEPROMWRB:
+000b6a 9be1      	SBIS EECR,EEWE
+000b6b c002      	RJMP __EEPROMWRB1
+000b6c 95a8      	WDR
+000b6d cffc      	RJMP __EEPROMWRB
+                 __EEPROMWRB1:
+000b6e b79f      	IN   R25,SREG
+000b6f 94f8      	CLI
+000b70 bbae      	OUT  EEARL,R26
+000b71 bbbf      	OUT  EEARH,R27
+000b72 9ae0      	SBI  EECR,EERE
+000b73 b38d      	IN   R24,EEDR
+000b74 17e8      	CP   R30,R24
+000b75 f019      	BREQ __EEPROMWRB0
+000b76 bbed      	OUT  EEDR,R30
+000b77 9ae2      	SBI  EECR,EEMWE
+000b78 9ae1      	SBI  EECR,EEWE
+                 __EEPROMWRB0:
+000b79 bf9f      	OUT  SREG,R25
+000b7a 9508      	RET
+                 
+                 __CPW02:
+000b7b 2400      	CLR  R0
+000b7c 160a      	CP   R0,R26
+000b7d 060b      	CPC  R0,R27
+000b7e 9508      	RET
+                 
+                 __SAVELOCR6:
+000b7f 935a      	ST   -Y,R21
+                 __SAVELOCR5:
+000b80 934a      	ST   -Y,R20
+                 __SAVELOCR4:
+000b81 933a      	ST   -Y,R19
+                 __SAVELOCR3:
+000b82 932a      	ST   -Y,R18
+                 __SAVELOCR2:
+000b83 931a      	ST   -Y,R17
+000b84 930a      	ST   -Y,R16
+000b85 9508      	RET
+                 
+                 __LOADLOCR6:
+000b86 815d      	LDD  R21,Y+5
+                 __LOADLOCR5:
+000b87 814c      	LDD  R20,Y+4
+                 __LOADLOCR4:
+000b88 813b      	LDD  R19,Y+3
+                 __LOADLOCR3:
+000b89 812a      	LDD  R18,Y+2
+                 __LOADLOCR2:
+000b8a 8119      	LDD  R17,Y+1
+000b8b 8108      	LD   R16,Y
+000b8c 9508      	RET
+                 
+                 ;END OF CODE MARKER
+                 __END_OF_CODE:
+
+
+RESOURCE USE INFORMATION
+------------------------
+
+Notice:
+The register and instruction counts are symbol table hit counts,
+and hence implicitly used resources are not counted, eg, the
+'lpm' instruction without operands implicitly uses r0 and z,
+none of which are counted.
+
+x,y,z are separate entities in the symbol table and are
+counted separately from r26..r31 here.
+
+.dseg memory usage only counts static data declared with .byte
+
+ATmega32 register use summary:
+r0 :  26 r1 :  13 r2 :   0 r3 :   0 r4 :   0 r5 :   3 r6 :   5 r7 :   2 
+r8 :   0 r9 :   0 r10:   0 r11:   0 r12:   0 r13:   0 r14:   0 r15:   2 
+r16:  28 r17:  75 r18:  25 r19:  23 r20:  11 r21:  28 r22:  20 r23:  18 
+r24:  23 r25:  10 r26: 212 r27:  65 r28:  12 r29:   1 r30: 491 r31:  94 
+x  :   9 y  : 356 z  :  16 
+Registers used: 25 out of 35 (71.4%)
+
+ATmega32 instruction use summary:
+.lds  :   0 .lds.l:   0 .sts  :   0 .sts.l:   0 adc   :  13 add   :  18 
+adiw  :  16 and   :   7 andi  :   9 asr   :   0 bclr  :   0 bld   :   0 
+brbc  :   0 brbs  :   0 brcc  :   0 brcs  :   0 break :   0 breq  :  23 
+brge  :   0 brhc  :   0 brhs  :   0 brid  :   0 brie  :   0 brlo  :   5 
+brlt  :   4 brmi  :   0 brne  :  53 brpl  :   0 brsh  :  19 brtc  :   0 
+brts  :   0 brvc  :   0 brvs  :   0 bset  :   0 bst   :   0 call  :  82 
+cbi   :   9 cbr   :   0 clc   :   0 clh   :   0 cli   :   3 cln   :   0 
+clr   :  22 cls   :   0 clt   :   0 clv   :   0 clz   :   0 com   :   7 
+cp    :  15 cpc   :   6 cpi   :  68 cpse  :   0 dec   :   3 des   :   0 
+eor   :   1 fmul  :   0 fmuls :   0 fmulsu:   0 icall :   2 ijmp  :   0 
+in    :   7 inc   :   4 jmp   :  35 ld    :  39 ldd   : 171 ldi   : 151 
+lds   :  21 lpm   :  17 lsl   :   1 lsr   :  15 mov   :  69 movw  :  11 
+mul   :  13 muls  :   0 mulsu :   0 neg   :   0 nop   :   2 or    :   4 
+ori   :   2 out   :  56 pop   :  11 push  :  11 rcall :  49 ret   :  34 
+reti  :   1 rjmp  :  91 rol   :   0 ror   :   0 sbc   :   0 sbci  :   7 
+sbi   :  23 sbic  :   1 sbis  :   2 sbiw  :  14 sbr   :   0 sbrc  :   0 
+sbrs  :   2 sec   :   0 seh   :   0 sei   :   1 sen   :   0 ser   :   0 
+ses   :   0 set   :   0 sev   :   0 sez   :   0 sleep :   0 spm   :   0 
+st    : 121 std   :  36 sts   :  24 sub   :   6 subi  :  25 swap  :   1 
+tst   :   3 wdr   :   2 
+Instructions used: 59 out of 116 (50.9%)
+
+ATmega32 memory use summary [bytes]:
+Segment   Begin    End      Code   Data   Used    Size   Use%
+---------------------------------------------------------------
+[.cseg] 0x000000 0x00171a   3254   2660   5914   32768  18.0%
+[.dseg] 0x000060 0x0002bb      0     91     91    2048   4.4%
+[.eseg] 0x000000 0x000000      0      0      0    1024   0.0%
+
+Assembly complete, 0 errors, 9 warnings
